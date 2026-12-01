@@ -22,6 +22,7 @@ Grow @aiscamalert (Instagram) by helping everyday people stay safe from AI-enabl
 - 4 to 5 posts on the newest warnings and findings
 - 1 "Spot the scam" (mock message with red flags)
 - 1 "Scam alert #N" on Sunday (numbered series)
+- Every week or two, 1 "Scam check prompts" carousel: 4 to 6 copy-paste prompts readers can use with any AI assistant to sanity-check a suspicious text, email, store or call script. One prompt per slide, large type, built to be saved. Always include a slide saying the AI's answer is a second opinion, not proof, and that the real check is contacting the company or person through a channel you already trust.
 - Evergreen defenses and "For parents" only when tied to a current event
 
 ## Format
@@ -41,6 +42,8 @@ Nothing is scheduled to publish without the owner's approval of that batch. The 
 After 90 days (around 2027-02-26), report follower growth, saves and shares so the owner can decide whether to continue.
 
 ## Backlog (drafted, not yet used)
+
+- Idea, not yet possible: "Comment a keyword and get the checklist by DM" posts. Needs a DM automation tool and owner setup; revisit once there is an audience.
 
 - For parents: 5 things to do tonight
 - Scam alert: the fake bank fraud team (FTC 2025 imposter data)
