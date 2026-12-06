@@ -1,4 +1,4 @@
-"""Render week one of @aiscamalert as 1080x1350 PNG slides plus a contact sheet."""
+"""Render a week of @aiscamalert as 1080x1350 slides (PNG + JPEG). Edit POSTS and run with OUT=<folder>."""
 import os
 from PIL import Image, ImageDraw, ImageFont
 
@@ -134,180 +134,195 @@ def cta(d, s):
     block(d, s["sub"], F("SemiBold", 44), GREY, y, center=True)
 
 
-KIND = {"cover": cover, "points": points, "stat": stat, "sms": sms, "cta": cta}
+def prompt(d, s):
+    y = 210
+    y = block(d, s["title"], F("ExtraBold", 60), RED, y, gap=1.12) + 36
+    f = F("SemiBold", s.get("size", 46))
+    lines = wrap(d, s["text"], f, W - 2 * M - 100)
+    lh = int(f.size * 1.3)
+    h = len(lines) * lh + 150
+    d.rounded_rectangle([M, y, W - M, y + h], radius=36, fill=PANEL)
+    d.text((M + 50, y + 34), "COPY THIS PROMPT", font=F("Bold", 26), fill=GREY)
+    ty = y + 100
+    for line in lines:
+        x = M + 50
+        for word in line.split():
+            col = GREEN if word.startswith("[") or word.endswith("]") or word.endswith("].") or getattr(prompt, "_in", False) else WHITE
+            if word.startswith("["):
+                prompt._in = True; col = GREEN
+            d.text((x, ty), word, font=f, fill=col)
+            if "]" in word:
+                prompt._in = False
+            x += d.textlength(word + " ", font=f)
+        ty += lh
+    prompt._in = False
+    if s.get("note"):
+        block(d, s["note"], F("SemiBold", 34), GREY, max(y + h + 40, 1040))
 
+
+def letter(d, s):
+    y = 200
+    y = block(d, s["title"], F("ExtraBold", 64), WHITE, y, gap=1.12) + 40
+    top = y
+    paper = (236, 232, 222)
+    ink = (30, 30, 34)
+    d.rounded_rectangle([M, top, W - M, top + 640], radius=14, fill=paper)
+    d.text((M + 44, top + 36), s["sender"], font=F("Bold", 28), fill=(90, 90, 96))
+    d.line([(M + 44, top + 84), (W - M - 44, top + 84)], fill=(170, 165, 150), width=2)
+    ty = top + 112
+    d.text((M + 44, ty), s["stamp"], font=F("ExtraBold", 54), fill=(190, 30, 30))
+    ty += 92
+    bf = F("Medium", 36)
+    for para in s["message"]:
+        for line in wrap(d, para, bf, W - 2 * M - 88):
+            d.text((M + 44, ty), line, font=bf, fill=ink)
+            ty += 48
+        ty += 20
+    lab = "ILLUSTRATIVE EXAMPLE"
+    lf = F("Bold", 24)
+    d.text((W - M - 44 - d.textlength(lab, font=lf), top + 590), lab, font=lf, fill=(120, 116, 104))
+    block(d, s["ask"], F("ExtraBold", 54), RED, top + 690, center=True)
+
+
+KIND = {"cover": cover, "points": points, "stat": stat, "sms": sms, "cta": cta, "prompt": prompt, "letter": letter}
+
+# Week 2026-w50 (Mon Dec 7 to Sun Dec 13). Post 1 is a Reel, built by tools/reel.py.
+DAYS = ["Tue Dec 8", "Wed Dec 9", "Thu Dec 10", "Fri Dec 11", "Sat Dec 12", "Sun Dec 13"]
 POSTS = [
     {
-        "slug": "1_mon_voice_clone", "series": "Deepfake defense",
+        "slug": "2_tue_fbi_automated_attacks", "series": "New this week",
         "slides": [
-            {"kind": "cover", "head": [("That panicked call from your child", WHITE), ("might not be your child.", RED)],
-             "size": 92, "sub": "AI can copy a voice from a short clip posted online."},
-            {"kind": "points", "title": "How the scam works", "items": [
-                "A scammer finds a short audio clip of someone you love, often from social media.",
-                "A voice cloning tool copies the voice.",
-                "You get a call: an accident, an arrest, a need for money right now."],
-             "note": "Source: FTC consumer guidance on family emergency scams."},
-            {"kind": "points", "title": "The warning signs", "items": [
-                "It is urgent, and only you can help.",
-                "You are told to keep it secret.",
-                "They want money sent fast, in a way that is hard to get back."]},
-            {"kind": "points", "title": "What to do", "items": [
-                "Do not trust the voice. Hang up.",
-                "Call the person back on a number you know is theirs.",
-                "Can't reach them? Call another family member.",
-                "Agree on a family code word tonight."],
-             "note": "Steps 1 to 3 follow FTC advice. A code word is a widely recommended extra."},
-            {"kind": "cta", "head": [("Send this to your parents.", WHITE), ("Today.", RED)],
-             "sub": "Save it. Share it. Follow for a new defense every day."},
-        ],
-    },
-    {
-        "slug": "2_tue_stat_fbi", "series": "By the numbers",
-        "slides": [
-            {"kind": "stat", "big": ["$20.9", "BILLION"], "size": 220,
-             "line": "reported lost to internet crime in the US in 2025.",
-             "sub": "Up 26% in one year. Over 1 million complaints.",
-             "source": "Source: FBI Internet Crime Complaint Center, 2025 annual report (latest full year)"},
+            {"kind": "cover", "head": [("The FBI says attackers now use AI tools to run break-ins", WHITE), ("start to finish.", RED)],
+             "size": 88, "sub": "FBI public service announcement, December 5, 2026."},
+            {"kind": "points", "title": "What the FBI says", "items": [
+                "Since at least October 2026, campaigns have targeted organizations worldwide, including government.",
+                "Automated tools carry out the attack, from the first scan through stealing data.",
+                "They move fast: quick decisions, and newly found logins used right away."],
+             "size": 44,
+             "note": "Source: FBI Internet Crime Complaint Center, PSA I-120526-PSA, December 5, 2026. The notice calls these tools \"Super Intelligence\" frameworks."},
+            {"kind": "points", "title": "If you run a business", "items": [
+                "List everything you own that faces the internet. Switch off what you do not need.",
+                "Keep admin logins reachable only from trusted networks.",
+                "Do not let an AI tool that reads outside content make payments or change records without a person approving.",
+                "Report suspected activity to your FBI field office or ic3.gov."],
+             "size": 40, "note": "Summarized from the FBI's recommendations in the same notice."},
+            {"kind": "cta", "head": [("Run a small business?", WHITE), ("Send this to whoever looks after your IT.", RED)],
+             "sub": "Follow @aiscamalert for the newest warnings as they are published."},
         ],
     },
     {
         "slug": "3_wed_spot_the_scam", "series": "Spot the scam",
         "slides": [
-            {"kind": "sms", "title": "Real delivery notice, or a scam?", "sender": "Text message  |  +1 (628) 555-0142",
-             "message": ["USPS: Your package could not be delivered due to an incomplete address.",
-                         "Pay the $1.99 redelivery fee within 12 hours to avoid return:",
-                         "http://usps-redeliver-help.example"],
+            {"kind": "letter", "title": "Real notice, or a scam?", "sender": "HOME WARRANTY PROCESSING CENTER",
+             "stamp": "FINAL NOTICE",
+             "message": ["Our records show the home warranty tied to your mortgage is about to expire.",
+                         "Immediate response required. Coverage is mandatory for your account.",
+                         "Call 1-800-555-0137 within 5 days."],
              "ask": "How many red flags can you find?"},
             {"kind": "points", "title": "The 4 red flags", "items": [
-                "It came out of the blue. You never asked for tracking texts.",
-                "It asks you to pay to get a package redelivered.",
-                "A deadline, to make you rush.",
-                "A link that is not the real company website."],
-             "note": "Illustrative example. Source for the red flags: FTC consumer alerts on package delivery scams."},
-            {"kind": "points", "title": "What to do instead", "items": [
-                "Do not click the link. Do not reply.",
-                "Check the order on the retailer's own site or app.",
-                "Report it: forward the text to 7726 (SPAM), then delete it."],
-             "note": "If you pay, your card number and address go straight to the scammer."},
-            {"kind": "cta", "head": [("How many did you catch?", WHITE), ("Tell us below.", RED)],
-             "sub": "New Spot the Scam every week. Follow so you see the next one."},
-        ],
-    },
-    {
-        "slug": "4_thu_parents", "series": "For parents",
-        "slides": [
-            {"kind": "cover", "head": [("5 things to do tonight", WHITE), ("to protect your kids from AI scams.", RED)],
-             "size": 92, "sub": "About 10 minutes. No tech skills needed."},
-            {"kind": "points", "title": "Lock it down", "items": [
-                "Set accounts that show your children's photos to private.",
-                "Check photos other people have tagged of your kids."]},
-            {"kind": "points", "title": "Know what they use", "items": [
-                "Look through the apps on your child's phone. Many now have AI chatbots built in.",
-                "Ask what they talk to the chatbot about. Stay curious, not angry."]},
-            {"kind": "points", "title": "Make a plan", "items": [
-                "Pick a family code word for emergency calls.",
-                "Agree on one rule: if a message scares you or asks for money or photos, show a parent first."]},
-            {"kind": "cta", "head": [("Which one are you doing first?", WHITE)],
-             "sub": "Save this checklist and send it to another parent."},
-        ],
-    },
-    {
-        "slug": "5_fri_stat_ai", "series": "By the numbers",
-        "slides": [
-            {"kind": "stat", "big": ["$893", "MILLION"], "size": 220,
-             "line": "in reported losses tied to AI-related complaints in 2025.",
-             "sub": "The first year the FBI tracked AI in its crime report: 22,364 complaints.",
-             "source": "Source: FBI Internet Crime Complaint Center, 2025 annual report (latest full year)"},
-        ],
-    },
-    {
-        "slug": "6_sat_holiday", "series": "Holiday shopping",
-        "slides": [
-            {"kind": "cover", "head": [("That store in your feed", WHITE), ("may have been built by AI last week.", RED)],
-             "size": 96, "sub": "Fake holiday stores are the scam of the 2026 season."},
-            {"kind": "stat", "big": ["74%"], "size": 300,
-             "line": "of confirmed scam stores used AI-generated images, reviews or text.",
-             "sub": "4 in 10 were less than 90 days old. Checked March to October 2026.",
-             "source": "Source: Savi Security, 2026 Holiday Shopping Scam Report"},
-            {"kind": "points", "title": "Before you pay", "items": [
-                "Type the store's address yourself. Do not shop through links in ads, emails or texts.",
-                "Search the store name with the word \"scam\" or \"reviews\".",
-                "Pay by credit card, not debit, gift card or transfer.",
-                "A price far below everyone else is a warning, not a win."],
+                "It looks like it comes from your mortgage or utility company, but never names it.",
+                "\"Final notice\" and \"immediate response required\" are there to rush you.",
+                "It says coverage is required. It may not be.",
+                "The only way to reply is the phone number on the letter."],
              "size": 42,
-             "note": "Based on FBI holiday shopping guidance. A polished site is no longer proof of a real store."},
-            {"kind": "cta", "head": [("Shopping this week?", WHITE), ("Save this first.", RED)],
-             "sub": "Share it with the person in your family who loves a bargain."},
+             "note": "Illustrative example with a made-up sender. Red flags from the FTC consumer alert of December 3, 2026."},
+            {"kind": "points", "title": "What to do instead", "items": [
+                "Call your mortgage or utility company on a number you know is real, not the one on the letter.",
+                "No such relationship, or no warranty required? Ignore the letter.",
+                "Interested anyway? Slow down and get the offer in writing.",
+                "Report scams at ReportFraud.ftc.gov."],
+             "size": 42, "note": "FTC: a home warranty is really just a service contract."},
+            {"kind": "cta", "head": [("How many did you catch?", WHITE), ("Tell us below.", RED)],
+             "sub": "New Spot the Scam every week. Follow @aiscamalert so you see the next one."},
         ],
     },
     {
-        "slug": "7_sun_scam_alert_1", "series": "Scam alert #1",
+        "slug": "4_thu_scam_check_prompts", "series": "Scam check prompts",
         "slides": [
-            {"kind": "cover", "head": [("The \"FBI agent\" offering to recover your money", WHITE), ("may be a deepfake.", RED)],
-             "size": 88, "sub": "The FBI issued this warning in July 2026."},
+            {"kind": "cover", "head": [("5 prompts to check a scam", WHITE), ("before it costs you.", RED)],
+             "size": 100, "sub": "Copy one, add the suspicious message, and ask any AI assistant. Save this for the holidays."},
+            {"kind": "prompt", "title": "1. A text out of the blue",
+             "text": "Here is a text I just received. List every sign it could be a scam, and tell me how to check it safely without using any link or number in it: [paste the text]"},
+            {"kind": "prompt", "title": "2. A store you have never heard of",
+             "text": "I am thinking of buying from this store: [store name and web address]. What should I check before I pay to tell whether it is a real store?"},
+            {"kind": "prompt", "title": "3. A money-making offer",
+             "text": "Here is a money-making offer I saw: [paste the offer]. Which claims would need proof, and what questions should I ask before paying anything?"},
+            {"kind": "prompt", "title": "4. An urgent call for money",
+             "text": "Someone called saying [what they said] and asked for money urgently. What are the warning signs, and how do I confirm it through a channel I already trust?"},
+            {"kind": "prompt", "title": "5. An email from \"your bank\"",
+             "text": "This email says it is from my bank: [paste the email]. What looks off, and what is the safe way to check my account?"},
+            {"kind": "points", "title": "Read this before you rely on it", "items": [
+                "The AI's answer is a second opinion, not proof.",
+                "The real check: contact the company or person through a channel you already trust.",
+                "Never paste passwords, card numbers or ID numbers into a chat."],
+             "note": "The FTC's advice on unexpected requests: use contact information you know is real."},
+            {"kind": "cta", "head": [("Save these 5 prompts.", WHITE), ("You will need one this month.", RED)],
+             "sub": "Send this to someone who uses an AI assistant. Follow @aiscamalert."},
+        ],
+    },
+    {
+        "slug": "5_fri_charity_scams", "series": "Holiday giving",
+        "slides": [
+            {"kind": "cover", "head": [("Giving this season?", WHITE), ("Check the charity before you donate.", RED)],
+             "size": 96, "sub": "FTC consumer alert, November 30, 2026."},
+            {"kind": "points", "title": "How fake charities get you", "items": [
+                "A name that sounds almost like a real charity.",
+                "A page on a crowdfunding site pretending to be a real charity.",
+                "A post a friend shared. A share is not proof it is legitimate."],
+             "note": "Source: FTC consumer alert, \"How to avoid charity scams when donating this Giving Tuesday\", November 30, 2026."},
+            {"kind": "points", "title": "Before you give", "items": [
+                "Search the charity's name with \"complaint\", \"review\", \"rating\" or \"scam\".",
+                "Look it up on Give.org or Charity Watch.",
+                "Donate using contact details you know are real, not the ones in the request.",
+                "Walk away if they only take cash, gift cards, wire transfers or crypto."],
+             "size": 42},
+            {"kind": "cta", "head": [("Giving this month?", WHITE), ("Save this first.", RED)],
+             "sub": "Share it with the most generous person you know. Follow @aiscamalert."},
+        ],
+    },
+    {
+        "slug": "6_sat_grandkid_voice_clone", "series": "For families",
+        "slides": [
+            {"kind": "cover", "head": [("\"Grandpa, I need your help.\"", WHITE), ("It may be a cloned voice.", RED)],
+             "size": 96, "sub": "FTC consumer alert, November 18, 2026."},
             {"kind": "points", "title": "How it works", "items": [
-                "Scammers target people who already lost money to a scam.",
-                "An AI-generated video of an \"FBI official\" promises to get it back.",
-                "You are sent to a copy of the FBI's complaint site that collects your details."],
-             "note": "Source: FBI Internet Crime Complaint Center public service announcement, July 20, 2026."},
+                "A caller says they are your grandchild, in trouble, and needs money now, often for bail or car repairs.",
+                "They ask you to keep it secret.",
+                "Some scammers use digital tools to fake a video or clone a loved one's voice."],
+             "size": 44,
+             "note": "Source: FTC consumer alert, \"Grandpa, I need your help!\", November 18, 2026."},
+            {"kind": "points", "title": "What to do", "items": [
+                "Slow down. Hang up, or say you will call back.",
+                "Call another family member or friend to check the story.",
+                "Never send money to anyone who insists on a wire transfer, crypto, a payment app or a gift card.",
+                "Asked to join a video call? A person's image can be faked too."],
+             "size": 42},
+            {"kind": "cta", "head": [("Call your grandparents this weekend.", WHITE), ("Tell them this.", RED)],
+             "sub": "Or send it to the family group chat. Follow @aiscamalert."},
+        ],
+    },
+    {
+        "slug": "7_sun_scam_alert_2", "series": "Scam alert #2",
+        "slides": [
+            {"kind": "cover", "head": [("The overseas investor who loves your startup", WHITE), ("may be after your crypto.", RED)],
+             "size": 88, "sub": "The FBI issued this warning on December 1, 2026."},
+            {"kind": "points", "title": "How it works", "items": [
+                "An unexpected email offers to invest. Talks can run for months, with contracts signed.",
+                "You are invited to meet in a European city.",
+                "Then they ask for cryptocurrency as \"collateral\", usually at least 10% of the investment, and vanish with it."],
+             "size": 44,
+             "note": "Source: FBI Internet Crime Complaint Center, PSA I-120126-PSA, December 1, 2026."},
             {"kind": "points", "title": "Your defense", "items": [
-                "The FBI's complaint center does not contact victims through social media or chat apps.",
-                "No real agency charges a fee to recover stolen money.",
-                "Report only at ic3.gov. Type the address yourself."]},
+                "Verify the investor through third parties. Letterhead and a familiar-looking email prove nothing.",
+                "Paying a lump sum up front for interest or escrow is not standard.",
+                "Be wary of anyone who will only deal in cryptocurrency.",
+                "Report it at ic3.gov. Type the address yourself."],
+             "size": 42},
             {"kind": "cta", "head": [("New scam alert", WHITE), ("every Sunday.", RED)],
-             "sub": "Follow @aiscamalert and send this to someone who answers unknown calls."},
+             "sub": "Follow @aiscamalert and send this to a founder you know."},
         ],
     },
 ]
-
-
-# Revision 2: lead with the newest warnings (all published November 2026).
-POSTS[1] = {
-    "slug": "2_tue_ai_shopping_assistants", "series": "New this week",
-    "slides": [
-        {"kind": "cover", "head": [("Asked an AI where to buy it?", WHITE), ("It may send you to a fake store.", RED)],
-         "size": 96, "sub": "New research, published this week."},
-        {"kind": "stat", "big": ["18%"], "size": 300,
-         "line": "of AI shopping answers in one study pointed to a fake, infringing or invalid website.",
-         "sub": "Scammers can now copy a real store in minutes.",
-         "source": "Source: Podqi study, reported by CBS News, November 2026"},
-        {"kind": "points", "title": "If you shop with AI", "items": [
-            "Treat the AI's link as a suggestion, not a verified store.",
-            "Check the web address letter by letter against the brand's real site.",
-            "Keep purchase approval switched on. Never let an AI agent pay without your final OK."]},
-        {"kind": "cta", "head": [("Know someone who shops with an AI assistant?", WHITE), ("Send them this.", RED)],
-         "sub": "Follow for the newest AI scam warnings as they are published."},
-    ],
-}
-POSTS[3] = {
-    "slug": "4_thu_posts_fuel_scams", "series": "New research",
-    "slides": [
-        {"kind": "cover", "head": [("Your public posts", WHITE), ("can now write the scam email for you.", RED)],
-         "size": 96, "sub": "University of Texas at Arlington research, November 2026."},
-        {"kind": "points", "title": "What researchers showed", "items": [
-            "Widely available AI tools can collect details from public social media posts.",
-            "They turn those details into highly personalized scam emails, fast and at scale.",
-            "The email mentions your real trip, concert or interests, so it feels genuine."],
-         "note": "Source: The University of Texas at Arlington, November 2, 2026. The tactic is called context-aware spear phishing."},
-        {"kind": "points", "title": "Your defense", "items": [
-            "An email that knows your plans is not proof it is real.",
-            "Do not click. Go to the company's site or app yourself.",
-            "Post about trips and events after they happen, not before.",
-            "Review who can see your posts."]},
-        {"kind": "cta", "head": [("Personal no longer means genuine.", WHITE), ("Save this.", RED)],
-         "sub": "Send it to the friend who posts every boarding pass."},
-    ],
-}
-POSTS[4] = {
-    "slug": "5_fri_stat_ai_shopping", "series": "New this month",
-    "slides": [
-        {"kind": "stat", "big": ["28%"], "size": 320,
-         "line": "of shoppers say they were hit by an AI-related shopping scam in the past year.",
-         "sub": "Among Gen Z it is 42%.",
-         "source": "Source: Malwarebytes consumer survey, November 2026"},
-    ],
-}
-POSTS[5]["series"] = "New this week"
 
 
 def main():
@@ -320,23 +335,10 @@ def main():
             KIND[s["kind"]](d, s)
             path = f"{OUT}/{p['slug']}_{i}.png"
             img.save(path)
+            img.save(path[:-4] + ".jpg", quality=92)
             paths.append(path)
         rows.append((p, paths))
-
-    # contact sheet
-    tw, th, pad, lab = 270, 338, 18, 46
-    cols = max(len(r[1]) for r in rows)
-    sheet = Image.new("RGB", (pad + cols * (tw + pad), pad + len(rows) * (th + lab + pad)), (40, 40, 44))
-    d = ImageDraw.Draw(sheet)
-    days = ["Mon Nov 30", "Tue Dec 1", "Wed Dec 2", "Thu Dec 3", "Fri Dec 4", "Sat Dec 5", "Sun Dec 6"]
-    for r, (p, paths) in enumerate(rows):
-        y = pad + r * (th + lab + pad)
-        d.text((pad, y + 6), f"{r + 1}. {days[r]}  |  {p['series']}", font=F("Bold", 26), fill=WHITE)
-        for c, path in enumerate(paths):
-            im = Image.open(path).resize((tw, th), Image.LANCZOS)
-            sheet.paste(im, (pad + c * (tw + pad), y + lab))
-    sheet.save(os.path.join(OUT, "contact_sheet.png"))
-    print("slides:", sum(len(r[1]) for r in rows), "sheet:", sheet.size)
+    print("slides:", sum(len(r[1]) for r in rows))
 
 
 if __name__ == "__main__":

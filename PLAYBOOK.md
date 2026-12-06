@@ -17,8 +17,21 @@ Grow @aiscamalert (Instagram) by helping everyday people stay safe from AI-enabl
 7. **Every post ends with a practical defense** the reader can use today.
 8. Plain language. No em dashes.
 
+### Legal safety rule (owner's rule, 2026-12-05: "Nothing that can result in a lawsuit")
+
+This overrides growth, trends and every other rule.
+
+- Never call a named or identifiable person, account, creator, company or product a scam, scammer, fraud or criminal. Only repeat such a charge when a government agency, court or major news outlet has made it, attribute it to them, and say "alleged" or "accused" unless there is a final judgment or settlement (for example: "the FTC alleges...").
+- Critique patterns, tactics and red flags, not people. When a real post inspired the content, recreate it generically: no usernames, handles, faces, names, logos or screenshots of other people's posts or profiles.
+- Mock scam messages use made-up senders and are labelled "illustrative example". Never use a real company's logo or make a mock look like an official document from it.
+- Every factual claim needs a named primary source the post links or cites, and figures must match it exactly. If a claim cannot be sourced, cut it.
+- Use only original or properly licensed images, video, music and fonts. No clips, stills, art or audio taken from other creators, films, TV or brands, and no imitation of a specific creator's recognizable art style.
+- No personal legal, financial or medical advice. General safety steps from official sources (FTC, FBI, banks) are fine.
+- When in doubt, leave it out, and flag anything borderline to the owner instead of posting it.
+
 ## Weekly mix (7 posts)
 
+- At least 1 Reel leading the week (from week 50, decided 2026-12-05), with carousels as save-worthy follow-ups
 - 4 to 5 posts on the newest warnings and findings
 - 1 "Spot the scam" (mock message with red flags)
 - 1 "Scam alert #N" on Sunday (numbered series)
@@ -30,6 +43,7 @@ Grow @aiscamalert (Instagram) by helping everyday people stay safe from AI-enabl
 - 1080 x 1350 JPEG slides, dark background, red and white text, `@aiscamalert` in the footer
 - `tools/render.py` is the reference renderer. Edit the `POSTS` list and run it.
 - Images go in a folder per ISO week, for example `2026-w50/`, and are referenced from Buffer by their raw GitHub URL.
+- Reels: vertical 1080 x 1920 MP4, 30 to 50 seconds, H.264, no copyrighted music. Open with a short relatable story, name the tactic, show how it works, give the tell, end with the defense and "Follow @aiscamalert". A new original illustration every 3 to 4 seconds in the house style, bold captions that appear word by word with one key word highlighted, readable with the sound off, and a short headline bar at the top. `tools/reel.py` builds the Reel, a 1080 x 1920 WhatsApp status card and the contact sheet.
 - Captions: short paragraphs, a `Source:` line, then 5 to 6 hashtags starting with `#aiscamalert`. Write "Scam alert 3", not "#3", in captions.
 
 
@@ -46,4 +60,6 @@ After 90 days (around 2027-02-26), report follower growth, saves and shares so t
 - Idea, not yet possible: "Comment a keyword and get the checklist by DM" posts. Needs a DM automation tool and owner setup; revisit once there is an audience.
 
 - For parents: 5 things to do tonight
+- Check before investing: AI-made investment promotions (UK FCA figures, late 2026). Hold until the FCA release itself has been read and the figures checked.
+- AI customer service impersonation (BBB study, 2026). Hold until the BBB study itself has been read.
 - Scam alert: the fake bank fraud team (FTC 2025 imposter data)
