@@ -103,7 +103,10 @@ def sms(d, s):
     y = block(d, s["title"], F("ExtraBold", 64), WHITE, y, gap=1.12) + 40
     # phone panel
     top = y
-    d.rounded_rectangle([M, top, W - M, top + 620], radius=36, fill=PANEL)
+    _bf = F("Medium", 40)
+    _n = sum(len(wrap(d, para, _bf, W - 2 * M - 220)) + 1 for para in s["message"]) - 1
+    ph = max(620, _n * 52 + 56 + 160)
+    d.rounded_rectangle([M, top, W - M, top + ph], radius=36, fill=PANEL)
     f = F("SemiBold", 32)
     t = s["sender"]
     d.text(((W - d.textlength(t, font=f)) / 2, top + 30), t, font=f, fill=GREY)
@@ -123,7 +126,7 @@ def sms(d, s):
         color = (110, 170, 255) if line.startswith("http") else WHITE
         d.text((bx + 30, ty), line, font=bf, fill=color)
         ty += lh
-    block(d, s["ask"], F("ExtraBold", 54), RED, top + 670, center=True)
+    block(d, s["ask"], F("ExtraBold", 54), RED, top + ph + 50, center=True)
 
 
 def cta(d, s):
@@ -186,140 +189,131 @@ def letter(d, s):
 
 KIND = {"cover": cover, "points": points, "stat": stat, "sms": sms, "cta": cta, "prompt": prompt, "letter": letter}
 
-# Week 2026-w50 (Mon Dec 7 to Sun Dec 13). Post 1 is a Reel, built by tools/reel.py.
-DAYS = ["Tue Dec 8", "Wed Dec 9", "Thu Dec 10", "Fri Dec 11", "Sat Dec 12", "Sun Dec 13"]
+# Week 2026-w51 (Mon Dec 14 to Sun Dec 20). Post 1 is a Reel, built by tools/reel.py.
+DAYS = ["Tue Dec 15", "Wed Dec 16", "Thu Dec 17", "Fri Dec 18", "Sat Dec 19", "Sun Dec 20"]
+G = "Source: Google, \"Our latest fraud and scams advisory\", December 10, 2026."
 POSTS = [
     {
-        "slug": "2_tue_fbi_automated_attacks", "series": "New this week",
+        "slug": "2_tue_fake_support_numbers", "series": "New this week",
         "slides": [
-            {"kind": "cover", "head": [("The FBI says attackers now use AI tools to run break-ins", WHITE), ("start to finish.", RED)],
-             "size": 88, "sub": "FBI public service announcement, December 5, 2026."},
-            {"kind": "points", "title": "What the FBI says", "items": [
-                "Since at least October 2026, campaigns have targeted organizations worldwide, including government.",
-                "Automated tools carry out the attack, from the first scan through stealing data.",
-                "They move fast: quick decisions, and newly found logins used right away."],
-             "size": 44,
-             "note": "Source: FBI Internet Crime Complaint Center, PSA I-120526-PSA, December 5, 2026. The notice calls these tools \"Super Intelligence\" frameworks."},
-            {"kind": "points", "title": "If you run a business", "items": [
-                "List everything you own that faces the internet. Switch off what you do not need.",
-                "Keep admin logins reachable only from trusted networks.",
-                "Do not let an AI tool that reads outside content make payments or change records without a person approving.",
-                "Report suspected activity to your FBI field office or ic3.gov."],
-             "size": 40, "note": "Summarized from the FBI's recommendations in the same notice."},
-            {"kind": "cta", "head": [("Run a small business?", WHITE), ("Send this to whoever looks after your IT.", RED)],
+            {"kind": "cover", "head": [("Searching for a helpline?", WHITE), ("The number you find may be fake.", RED)],
+             "size": 96, "sub": "Google fraud and scams advisory, December 10, 2026."},
+            {"kind": "points", "title": "What Google found", "items": [
+                "When flights are cancelled, bank accounts lock or packages run late, people search for a support number.",
+                "Fraud rings plant made-up helpline numbers on hijacked pages of real websites and in public forums.",
+                "In one tactic Google disrupted, hidden PDF brochures listed fake airline rebooking and bank fraud desk numbers."],
+             "size": 42, "note": G},
+            {"kind": "points", "title": "Your defense", "items": [
+                "Go straight to the company's official website or app for support.",
+                "Be cautious with numbers in forum comments, unfamiliar PDFs or unofficial directories.",
+                "Hang up if \"support\" asks you to install remote-access software, buy gift cards or share a verification code."],
+             "size": 42, "note": "Google: legitimate representatives will never ask for those over the phone."},
+            {"kind": "cta", "head": [("Travelling this month?", WHITE), ("Save this before you need a helpline.", RED)],
              "sub": "Follow @aiscamalert for the newest warnings as they are published."},
         ],
     },
     {
         "slug": "3_wed_spot_the_scam", "series": "Spot the scam",
         "slides": [
-            {"kind": "letter", "title": "Real notice, or a scam?", "sender": "HOME WARRANTY PROCESSING CENTER",
-             "stamp": "FINAL NOTICE",
-             "message": ["Our records show the home warranty tied to your mortgage is about to expire.",
-                         "Immediate response required. Coverage is mandatory for your account.",
-                         "Call 1-800-555-0137 within 5 days."],
+            {"kind": "sms", "title": "Real job offer, or a scam?", "sender": "Unknown sender  |  ILLUSTRATIVE EXAMPLE",
+             "message": ["Hi! A big-name retailer near you is hiring holiday helpers. Start this week.",
+                         "Apply here in 2 minutes:",
+                         "http://holiday-jobs-apply.example",
+                         "Have your Social Security and bank account number ready."],
              "ask": "How many red flags can you find?"},
-            {"kind": "points", "title": "The 4 red flags", "items": [
-                "It looks like it comes from your mortgage or utility company, but never names it.",
-                "\"Final notice\" and \"immediate response required\" are there to rush you.",
-                "It says coverage is required. It may not be.",
-                "The only way to reply is the phone number on the letter."],
+            {"kind": "points", "title": "The 3 red flags", "items": [
+                "It leans on a company you know, but the link goes to a website that is not that company's.",
+                "The application asks for your Social Security or bank account number.",
+                "Employers do not usually require that level of information before you get an offer."],
              "size": 42,
-             "note": "Illustrative example with a made-up sender. Red flags from the FTC consumer alert of December 3, 2026."},
+             "note": "Illustrative example with a made-up sender. Red flags from the FTC consumer alert of December 10, 2026."},
             {"kind": "points", "title": "What to do instead", "items": [
-                "Call your mortgage or utility company on a number you know is real, not the one on the letter.",
-                "No such relationship, or no warranty required? Ignore the letter.",
-                "Interested anyway? Slow down and get the offer in writing.",
-                "Report scams at ReportFraud.ftc.gov."],
-             "size": 42, "note": "FTC: a home warranty is really just a service contract."},
+                "Look closely at the website. Is the address really the employer's?",
+                "Not sure? Contact the employer on a phone number or email you know is real, not one from the posting.",
+                "Talk to someone you trust before you fill anything in."],
+             "size": 42, "note": "Source: FTC, \"Looking for seasonal work? Steer clear of job scams\", December 10, 2026."},
             {"kind": "cta", "head": [("How many did you catch?", WHITE), ("Tell us below.", RED)],
              "sub": "New Spot the Scam every week. Follow @aiscamalert so you see the next one."},
         ],
     },
     {
-        "slug": "4_thu_scam_check_prompts", "series": "Scam check prompts",
+        "slug": "4_thu_fbi_holiday_scams", "series": "FBI warning",
         "slides": [
-            {"kind": "cover", "head": [("5 prompts to check a scam", WHITE), ("before it costs you.", RED)],
-             "size": 100, "sub": "Copy one, add the suspicious message, and ask any AI assistant. Save this for the holidays."},
-            {"kind": "prompt", "title": "1. A text out of the blue",
-             "text": "Here is a text I just received. List every sign it could be a scam, and tell me how to check it safely without using any link or number in it: [paste the text]"},
-            {"kind": "prompt", "title": "2. A store you have never heard of",
-             "text": "I am thinking of buying from this store: [store name and web address]. What should I check before I pay to tell whether it is a real store?"},
-            {"kind": "prompt", "title": "3. A money-making offer",
-             "text": "Here is a money-making offer I saw: [paste the offer]. Which claims would need proof, and what questions should I ask before paying anything?"},
-            {"kind": "prompt", "title": "4. An urgent call for money",
-             "text": "Someone called saying [what they said] and asked for money urgently. What are the warning signs, and how do I confirm it through a channel I already trust?"},
-            {"kind": "prompt", "title": "5. An email from \"your bank\"",
-             "text": "This email says it is from my bank: [paste the email]. What looks off, and what is the safe way to check my account?"},
-            {"kind": "points", "title": "Read this before you rely on it", "items": [
-                "The AI's answer is a second opinion, not proof.",
-                "The real check: contact the company or person through a channel you already trust.",
-                "Never paste passwords, card numbers or ID numbers into a chat."],
-             "note": "The FTC's advice on unexpected requests: use contact information you know is real."},
-            {"kind": "cta", "head": [("Save these 5 prompts.", WHITE), ("You will need one this month.", RED)],
-             "sub": "Send this to someone who uses an AI assistant. Follow @aiscamalert."},
+            {"kind": "cover", "head": [("The FBI's holiday warning:", WHITE), ("fakes that look legitimate.", RED)],
+             "size": 96, "sub": "FBI Philadelphia, December 2, 2026."},
+            {"kind": "points", "title": "4 scams the FBI names", "items": [
+                "Non-delivery: you pay for something online and never receive it.",
+                "Non-payment: you ship what you sold and never get paid.",
+                "Gift card fraud: a seller asks you to pay with a pre-paid card.",
+                "Charity fraud: criminals seek donations for fraudulent charities."],
+             "size": 42,
+             "note": "The FBI says scammers are creating fake \"communications, websites, and more that appear legitimate\", and links this to \"super intelligence\" tools."},
+            {"kind": "points", "title": "The FBI's tips", "items": [
+                "Type web addresses yourself instead of clicking links.",
+                "Use a credit card online and check your statements.",
+                "Always get tracking numbers for what you buy.",
+                "Something seems off? Verify using a phone number or website you trust."],
+             "size": 42, "note": "Source: FBI Philadelphia, \"FBI Philadelphia Warns Consumers to be Alert for Holiday Scams\", December 2, 2026."},
+            {"kind": "cta", "head": [("Still shopping?", WHITE), ("Save this for the last-minute rush.", RED)],
+             "sub": "Report fraud at ic3.gov. Follow @aiscamalert for more."},
         ],
     },
     {
-        "slug": "5_fri_charity_scams", "series": "Holiday giving",
+        "slug": "5_fri_one_time_code", "series": "New this week",
         "slides": [
-            {"kind": "cover", "head": [("Giving this season?", WHITE), ("Check the charity before you donate.", RED)],
-             "size": 96, "sub": "FTC consumer alert, November 30, 2026."},
-            {"kind": "points", "title": "How fake charities get you", "items": [
-                "A name that sounds almost like a real charity.",
-                "A page on a crowdfunding site pretending to be a real charity.",
-                "A post a friend shared. A share is not proof it is legitimate."],
-             "note": "Source: FTC consumer alert, \"How to avoid charity scams when donating this Giving Tuesday\", November 30, 2026."},
-            {"kind": "points", "title": "Before you give", "items": [
-                "Search the charity's name with \"complaint\", \"review\", \"rating\" or \"scam\".",
-                "Look it up on Give.org or Charity Watch.",
-                "Donate using contact details you know are real, not the ones in the request.",
-                "Walk away if they only take cash, gift cards, wire transfers or crypto."],
-             "size": 42},
-            {"kind": "cta", "head": [("Giving this month?", WHITE), ("Save this first.", RED)],
-             "sub": "Share it with the most generous person you know. Follow @aiscamalert."},
-        ],
-    },
-    {
-        "slug": "6_sat_grandkid_voice_clone", "series": "For families",
-        "slides": [
-            {"kind": "cover", "head": [("\"Grandpa, I need your help.\"", WHITE), ("It may be a cloned voice.", RED)],
-             "size": 96, "sub": "FTC consumer alert, November 18, 2026."},
+            {"kind": "cover", "head": [("Never share a one-time code.", WHITE), ("It can put your card on a scammer's phone.", RED)],
+             "size": 92, "sub": "Google fraud and scams advisory, December 10, 2026."},
             {"kind": "points", "title": "How it works", "items": [
-                "A caller says they are your grandchild, in trouble, and needs money now, often for bail or car repairs.",
-                "They ask you to keep it secret.",
-                "Some scammers use digital tools to fake a video or clone a loved one's voice."],
-             "size": 44,
-             "note": "Source: FTC consumer alert, \"Grandpa, I need your help!\", November 18, 2026."},
-            {"kind": "points", "title": "What to do", "items": [
-                "Slow down. Hang up, or say you will call back.",
-                "Call another family member or friend to check the story.",
-                "Never send money to anyone who insists on a wire transfer, crypto, a payment app or a gift card.",
-                "Asked to join a video call? A person's image can be faked too."],
-             "size": 42},
-            {"kind": "cta", "head": [("Call your grandparents this weekend.", WHITE), ("Tell them this.", RED)],
-             "sub": "Or send it to the family group chat. Follow @aiscamalert."},
-        ],
-    },
-    {
-        "slug": "7_sun_scam_alert_2", "series": "Scam alert #2",
-        "slides": [
-            {"kind": "cover", "head": [("The overseas investor who loves your startup", WHITE), ("may be after your crypto.", RED)],
-             "size": 88, "sub": "The FBI issued this warning on December 1, 2026."},
-            {"kind": "points", "title": "How it works", "items": [
-                "An unexpected email offers to invest. Talks can run for months, with contracts signed.",
-                "You are invited to meet in a European city.",
-                "Then they ask for cryptocurrency as \"collateral\", usually at least 10% of the investment, and vanish with it."],
-             "size": 44,
-             "note": "Source: FBI Internet Crime Complaint Center, PSA I-120126-PSA, December 1, 2026."},
+                "Fake postal or toll road websites collect your card details and your bank's verification code.",
+                "Scammers use that code to secretly add your card to a digital wallet on their own phone.",
+                "An accomplice can then tap a phone in a store and buy things with your card in real time."],
+             "size": 42, "note": "Google calls the contactless spending \"Ghost Tapping\". " + G},
             {"kind": "points", "title": "Your defense", "items": [
-                "Verify the investor through third parties. Letterhead and a familiar-looking email prove nothing.",
-                "Paying a lump sum up front for interest or escrow is not standard.",
-                "Be wary of anyone who will only deal in cryptocurrency.",
-                "Report it at ic3.gov. Type the address yourself."],
-             "size": 42},
+                "Never share a one-time passcode with anyone.",
+                "Never enter one into a link from an unexpected text, email or phone call.",
+                "Delivery or toll message? Go to the official website yourself instead of tapping the link."],
+             "size": 44, "note": "Summarized from the safety tips in the same advisory."},
+            {"kind": "cta", "head": [("A code is a key.", WHITE), ("Save this and keep yours to yourself.", RED)],
+             "sub": "Follow @aiscamalert for the newest warnings as they are published."},
+        ],
+    },
+    {
+        "slug": "6_sat_kids_device_gift", "series": "For parents",
+        "slides": [
+            {"kind": "cover", "head": [("Gifting a kid a phone or tablet?", WHITE), ("Add 3 safety steps.", RED)],
+             "size": 100, "sub": "FTC consumer alert, December 7, 2026."},
+            {"kind": "points", "title": "The FTC's 3 steps", "items": [
+                "Use parental controls to manage content, who can contact your child, and online purchases.",
+                "Talk about scams and privacy. No replying to messages that ask for personal information.",
+                "Teach them to use strong passwords, unique for each account and device."],
+             "size": 42, "note": "Source: FTC, \"Gifting a device to a kid this holiday season? Make online safety part of the gift\", December 7, 2026."},
+            {"kind": "points", "title": "What to tell them", "items": [
+                "Not everyone online is who they say they are.",
+                "A message from a company you know, or one promising a free prize, can still be a scam.",
+                "See something unexpected? Check with me or another trusted adult first."],
+             "size": 44, "note": "Summarized from the same FTC alert. More at ftc.gov/KidsOnline."},
+            {"kind": "cta", "head": [("Wrapping a device this week?", WHITE), ("Send this to another parent.", RED)],
+             "sub": "Follow @aiscamalert for family scam defenses."},
+        ],
+    },
+    {
+        "slug": "7_sun_scam_alert_3", "series": "Scam alert 3",
+        "slides": [
+            {"kind": "cover", "head": [("The urgent text with a QR code", WHITE), ("may not be from your bank.", RED)],
+             "size": 96, "sub": "Google fraud and scams advisory, December 10, 2026."},
+            {"kind": "points", "title": "How it works", "items": [
+                "Scammers use forged paperwork to create fake company profiles on messaging apps.",
+                "They send urgent texts about \"bank credits\" or unpaid toll fees, with a QR code attached.",
+                "Hidden software can then record what you type, and fake bank pop-ups can steal your login."],
+             "size": 42, "note": G},
+            {"kind": "points", "title": "Your defense", "items": [
+                "Do not scan a QR code from an unexpected message.",
+                "Google: legitimate banks or carriers will never ask you to scan one to \"secure\" your account.",
+                "Open your bank's app or type its address yourself.",
+                "Google also recommends passkeys, which resist phishing."],
+             "size": 42, "note": "Summarized from the safety tip in the same advisory."},
             {"kind": "cta", "head": [("New scam alert", WHITE), ("every Sunday.", RED)],
-             "sub": "Follow @aiscamalert and send this to a founder you know."},
+             "sub": "Follow @aiscamalert and send this to someone who scans first and asks later."},
         ],
     },
 ]
