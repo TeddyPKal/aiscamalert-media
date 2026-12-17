@@ -26,7 +26,7 @@ SCENES = [
      "A push to move to an encrypted chat app, to share your screen, or to put money into an investment."),
     ("Pressured like that? Google's advice: end the conversation.", ["end"], reel.i_stop,
      "If you're pressured like that, Google's advice is simple. End the conversation."),
-    ("Then tell someone you trust.", ["trust."], reel.i_talk, "Then tell someone you trust."),
+    ("Our tip: tell someone you trust.", ["trust."], reel.i_talk, "Our tip: tell someone you trust."),
     ("Send this to a friend who dates online. Follow @aiscamalert.", ["Follow"], reel.i_end,
      "Send this to a friend who's dating online, and follow AI Scam Alert."),
 ]

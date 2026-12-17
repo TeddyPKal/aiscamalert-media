@@ -142,7 +142,7 @@ def i_end(d):
     x, y = CX * S, CY * S
     ctext(d, (x, y - 420), "Follow", F("ExtraBold", 220), WHITE)
     ctext(d, (x, y - 130), "@aiscamalert", F("ExtraBold", 200), RED)
-    ctext(d, (x, y + 240), "A new scam defense every day.", F("SemiBold", 84), GREY)
+    ctext(d, (x, y + 240), "New scam defenses every week.", F("SemiBold", 84), GREY)
 
 
 # (caption, highlighted word(s), illustration, seconds)
@@ -157,7 +157,7 @@ SCENES = [
     ("The tell is what comes next.", ["tell"], i_tell, 2.8),
     ("A push to an encrypted chat app, to share your screen, or to invest.", ["invest."], i_three, 4.0),
     ("Pressured like that? Google's advice: end the conversation.", ["end"], i_stop, 3.6),
-    ("Then tell someone you trust.", ["trust."], i_talk, 2.8),
+    ("Our tip: tell someone you trust.", ["trust."], i_talk, 2.8),
     ("Send this to a friend who dates online. Follow @aiscamalert.", ["Follow"], i_end, 3.6),
 ]
 
