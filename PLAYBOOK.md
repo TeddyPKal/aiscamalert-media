@@ -44,12 +44,23 @@ This overrides growth, trends and every other rule.
 - `tools/render.py` is the reference renderer. Edit the `POSTS` list and run it.
 - Images go in a folder per ISO week, for example `2026-w50/`, and are referenced from Buffer by their raw GitHub URL.
 - Reels: vertical 1080 x 1920 MP4, 30 to 50 seconds, H.264, no copyrighted music. Open with a short relatable story, name the tactic, show how it works, give the tell, end with the defense and "Follow @aiscamalert". A new original illustration every 3 to 4 seconds in the house style, bold captions that appear word by word with one key word highlighted, readable with the sound off, and a short headline bar at the top. `tools/reel.py` builds the Reel, a 1080 x 1920 WhatsApp status card and the contact sheet.
-- Captions: short paragraphs, a `Source:` line, then 5 to 6 hashtags starting with `#aiscamalert`. Write "Scam alert 3", not "#3", in captions.
+- Captions: short paragraphs, a `Source:` line, then at most 5 hashtags (Instagram's limit) starting with `#aiscamalert`. Write "Scam alert 3", not "#3", in captions.
 
 
-## Approval
+## Publishing (owner's decision, 2026-12-17)
 
-Nothing is scheduled to publish without the owner's approval of that batch. The owner wants to spend no more than 10 minutes a week.
+Posts go out automatically once they pass both gates. The owner gets a preview and can reply "stop" at any time; no reply means they go ahead.
+
+1. **Gate 1, automatic checks:** `tools/preflight.py`. Hashtags, alt text, sizes, AI label and disclosure, source line, engagement bait, selling, repeats, one post a day, media loads.
+2. **Gate 2, separate reviewer:** a fresh agent that did not write the posts follows `REVIEWER.md` and opens every primary source.
+3. A post is scheduled only with PASS from both. Anything else stays a draft. The writer never overrides a HOLD: fix the post and have the reviewer check it again, at most twice, then leave it held.
+4. Likes, reach and growth are never a reason to pass a post.
+
+**Always needs the owner's yes first:** anything that sells, involves money or affiliates, names a company or person in a negative light, replies to people, opens a new channel, or is a new type of content.
+
+**Emergency stop:** if Instagram sends a warning or removes a post, the account is restricted, a post shows an error, or someone complains or makes a legal threat, schedule nothing new, move the remaining scheduled posts to draft, and tell the owner.
+
+Avoid "new this week" on slides: posts can move. Use "new this month" or the date.
 
 ## Review point
 

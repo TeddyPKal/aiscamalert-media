@@ -194,7 +194,7 @@ DAYS = ["Tue Dec 15", "Wed Dec 16", "Thu Dec 17", "Fri Dec 18", "Sat Dec 19", "S
 G = "Source: Google, \"Our latest fraud and scams advisory\", December 10, 2026."
 POSTS = [
     {
-        "slug": "2_tue_fake_support_numbers", "series": "New this week",
+        "slug": "2_tue_fake_support_numbers", "series": "New this month",
         "slides": [
             {"kind": "cover", "head": [("Searching for a helpline?", WHITE), ("The number you find may be fake.", RED)],
              "size": 96, "sub": "Google fraud and scams advisory, December 10, 2026."},
@@ -259,7 +259,7 @@ POSTS = [
         ],
     },
     {
-        "slug": "5_fri_one_time_code", "series": "New this week",
+        "slug": "5_fri_one_time_code", "series": "New this month",
         "slides": [
             {"kind": "cover", "head": [("Never share a one-time code.", WHITE), ("It can put your card on a scammer's phone.", RED)],
              "size": 92, "sub": "Google fraud and scams advisory, December 10, 2026."},
@@ -309,7 +309,6 @@ POSTS = [
             {"kind": "points", "title": "Your defense", "items": [
                 "Do not scan a QR code from an unexpected message.",
                 "Google: legitimate banks or carriers will never ask you to scan one to \"secure\" your account.",
-                "Open your bank's app or type its address yourself.",
                 "Google also recommends passkeys, which resist phishing."],
              "size": 42, "note": "Summarized from the safety tip in the same advisory."},
             {"kind": "cta", "head": [("New scam alert", WHITE), ("every Sunday.", RED)],
