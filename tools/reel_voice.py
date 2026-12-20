@@ -7,28 +7,23 @@ import reel
 from kokoro_onnx import Kokoro
 
 KD = os.environ.get("KOKORO_DIR", ".")
-VOICE, SPEED, SR = "am_michael", 1.0, 24000
+VOICE, SPEED, SR = "am_michael", 1.05, 24000
 # (caption, highlight, illustration, spoken text). Write AI and FTC without full stops.
 SCENES = [
-    ("Picture this. Weeks of chatting with someone online.", ["Weeks"], reel.i_chat,
-     "Picture this. You've been chatting with someone online for weeks."),
-    ("Something feels off, so you ask for a video call.", ["video", "call."], reel.i_ask,
-     "Something feels off, so you ask for a video call."),
-    ("They call. A face. A voice. One minute.", ["One", "minute."], reel.i_call, "They call. A face. A voice. One minute."),
-    ("Feels like proof, right?", ["proof,"], reel.i_proof, "Feels like proof, right?"),
-    ("This month Google warned: it is not.", ["Google"], reel.i_advisory, "This month, Google warned that it isn't."),
-    ("Scammers now use real-time face swaps and voice cloning on live calls.", ["face", "swaps"], reel.i_swap,
-     "Scammers now use real-time face swaps and voice cloning on live calls."),
-    ("AI writes the sweet messages, using your age, job and family.", ["AI"], reel.i_robot,
-     "AI writes the sweet messages, using your age, job and family."),
-    ("The tell is what comes next.", ["tell"], reel.i_tell, "The tell is what comes next."),
-    ("A push to an encrypted chat app, to share your screen, or to invest.", ["invest."], reel.i_three,
-     "A push to move to an encrypted chat app, to share your screen, or to put money into an investment."),
-    ("Pressured like that? Google's advice: end the conversation.", ["end"], reel.i_stop,
-     "If you're pressured like that, Google's advice is simple. End the conversation."),
-    ("Our tip: tell someone you trust.", ["trust."], reel.i_talk, "Our tip: tell someone you trust."),
-    ("Send this to a friend who dates online. Follow @aiscamalert.", ["Follow"], reel.i_end,
-     "Send this to a friend who's dating online, and follow AI Scam Alert."),
+    (c, h, i, sp) for (c, h, i, _), sp in zip(reel.SCENES, [
+        "Put your money in a shoebox, and mail it to me.",
+        "A real scam. The FTC warned about it on December 17th.",
+        "It starts with a call or text about a fraudulent charge.",
+        "Or a pop-up on your computer with a number to call.",
+        "Either way, you end up on the phone with someone claiming to be the chairman of the FTC.",
+        "He says you're in trouble. But he can clear your name and secure your money.",
+        "If you put it all in a shoebox and send it to him.",
+        "The FTC says that's a lie. The scammers will steal your money.",
+        "The tell: the FTC will never tell you to withdraw money, mail it, or give it to a courier.",
+        "A strange call from the government? Hang up.",
+        "Check the official dot gov website for contact information.",
+        "Send this to someone who always picks up. Follow AI Scam Alert.",
+    ])
 ]
 
 
@@ -39,11 +34,11 @@ def main():
     audio, lst, n = [], [], 0
     for i, (text, hl, illus, spoken) in enumerate(SCENES):
         a, sr = k.create(spoken, voice=VOICE, speed=SPEED, lang="en-us"); assert sr == SR
-        a = np.concatenate([np.zeros(int(.08 * SR), a.dtype), a, np.zeros(int(.22 * SR), a.dtype)])
+        a = np.concatenate([np.zeros(int(.08 * SR), a.dtype), a, np.zeros(int(.12 * SR), a.dtype)])
         if i == len(SCENES) - 1:
-            a = np.concatenate([a, np.zeros(int(1.0 * SR), a.dtype)])
+            a = np.concatenate([a, np.zeros(int(0.5 * SR), a.dtype)])
         dur = len(a) / SR; audio.append(a)
-        b = reel.base(i, illus); words = text.split(); step = (dur - 0.6 - (1.0 if i == len(SCENES) - 1 else 0)) / len(words); used = 0
+        b = reel.base(i, illus); words = text.split(); step = (dur - 0.5 - (0.5 if i == len(SCENES) - 1 else 0)) / len(words); used = 0
         for s in range(1, len(words) + 1):
             p = f"{fd}/{n:04d}.png"; reel.caption(b, text, hl, s).save(p); n += 1
             dt = step if s < len(words) else dur - used; lst.append((p, dt)); used += dt

@@ -9,8 +9,8 @@ GREY = (150, 150, 155); GREEN = (52, 199, 89); DIM = (70, 70, 78)
 INTER = "/usr/share/fonts/opentype/inter/"
 def F(w, s): return ImageFont.truetype(f"{INTER}Inter-{w}.otf", s)
 OUT = os.environ.get("OUT", "./out")
-SLUG = "1_mon_reel_video_call_not_proof"
-HEADLINE = "A VIDEO CALL IS NOT PROOF"
+SLUG = "1_wed_reel_shoebox_call"
+HEADLINE = "THE SHOEBOX CALL IS A SCAM"
 S = 2  # supersample for illustrations
 CX, CY = 540, 730  # illustration centre
 
@@ -33,91 +33,101 @@ def bubble(d, box, fill, outline=None, tail="l"):
     else:
         d.polygon([(x1 - 60, y1 - 30), (x1 - 180, y1 - 10), (x1 - 30, y1 + 90)], fill=fill)
 
-def i_chat(d):
-    x, y = CX * S, CY * S
-    ctext(d, (x, y - 640), "WEEK 3", F("Bold", 64), GREY)
-    bubble(d, [x - 760, y - 520, x + 200, y - 310], PANEL, WHITE, "l")
-    d.text((x - 690, y - 475), "Good morning :)", font=F("SemiBold", 96), fill=WHITE)
-    bubble(d, [x - 240, y - 170, x + 760, y + 40], RED, None, "r")
-    d.text((x - 170, y - 125), "Morning! Miss you", font=F("SemiBold", 96), fill=WHITE)
-    bubble(d, [x - 760, y + 180, x + 420, y + 390], PANEL, WHITE, "l")
-    d.text((x - 690, y + 228), "Thinking of you all day", font=F("SemiBold", 88), fill=WHITE)
+def tag(d, y=None):
+    ctext(d, (CX * S, (CY * S + 640) if y is None else y), "ILLUSTRATIVE EXAMPLE", F("SemiBold", 48), GREY)
 
-def i_ask(d):
-    x, y = CX * S, CY * S
-    bubble(d, [x - 700, y - 380, x + 700, y + 60], WHITE, None, "r")
-    ctext(d, (x, y - 330), "Can we", F("ExtraBold", 150), BG)
-    ctext(d, (x, y - 160), "video call?", F("ExtraBold", 150), BG)
-    for k in range(3):
-        d.ellipse([x - 620 + k * 130, y + 330, x - 530 + k * 130, y + 420], fill=GREY if k < 2 else DIM)
+def box(d, x, y, k=1.0, cash=True):
+    # open shoebox with banknotes
+    if cash:
+        for j, dx in enumerate([-230, -60, 110]):
+            d.rounded_rectangle([x + dx * k, y - (330 - j * 40) * k, x + (dx + 250) * k, y - 20 * k], 16, fill=GREEN, outline=BG, width=8)
+            ctext(d, (x + (dx + 125) * k, y - (300 - j * 40) * k), "$", F("ExtraBold", int(130 * k)), BG)
+    d.polygon([(x - 470 * k, y - 60 * k), (x - 330 * k, y - 230 * k), (x - 250 * k, y - 60 * k)], fill=DIM)
+    d.rounded_rectangle([x - 420 * k, y - 60 * k, x + 420 * k, y + 330 * k], 24, fill=PANEL, outline=WHITE, width=12)
+    d.rounded_rectangle([x - 470 * k, y - 110 * k, x + 470 * k, y - 20 * k], 20, fill=WHITE)
 
-def i_call(d):
+def i_hook(d):
     x, y = CX * S, CY * S
-    d.rounded_rectangle([x - 360, y - 620, x + 360, y + 620], 80, fill=PANEL, outline=WHITE, width=10)
-    d.rounded_rectangle([x - 300, y - 540, x + 300, y + 300], 40, fill=BG)
-    person(d, x, y - 40, WHITE, 1.7)
-    ctext(d, (x, y - 510), "0:58", F("Bold", 64), GREEN)
-    d.ellipse([x - 90, y + 380, x + 90, y + 560], fill=RED)
-    d.rounded_rectangle([x - 56, y + 452, x + 56, y + 488], 16, fill=WHITE)
-
-def i_proof(d):
-    x, y = CX * S, CY * S - 120
-    d.ellipse([x - 400, y - 400, x + 400, y + 400], outline=GREEN, width=44)
-    d.line([(x - 200, y + 10), (x - 50, y + 170), (x + 220, y - 170)], fill=GREEN, width=56, joint="curve")
-    ctext(d, (x, y + 470), "PROOF?", F("ExtraBold", 230), WHITE)
+    bubble(d, [x - 800, y - 660, x + 800, y - 130], WHITE, None, "l")
+    ctext(d, (x, y - 630), "\"Put your money", F("ExtraBold", 132), BG)
+    ctext(d, (x, y - 480), "in a shoebox and", F("ExtraBold", 132), BG)
+    ctext(d, (x, y - 330), "mail it to me.\"", F("ExtraBold", 132), RED)
+    box(d, x, y + 330, 0.9)
 
 def i_advisory(d):
     x, y = CX * S, CY * S
     d.rounded_rectangle([x - 780, y - 480, x + 780, y + 480], 50, fill=PANEL, outline=GREY, width=8)
     d.rectangle([x - 700, y - 390, x - 680, y - 310], fill=RED)
-    d.text((x - 650, y - 398), "GOOGLE TRUST & SAFETY", font=F("Bold", 60), fill=RED)
-    d.text((x - 700, y - 250), "Fraud and scams", font=F("ExtraBold", 140), fill=WHITE)
-    d.text((x - 700, y - 90), "advisory", font=F("ExtraBold", 140), fill=WHITE)
-    d.text((x - 700, y + 130), "Published December 10, 2026", font=F("SemiBold", 68), fill=GREY)
-    d.text((x - 700, y + 250), "\"A brief live video call is", font=F("SemiBold", 68), fill=WHITE)
-    d.text((x - 700, y + 340), "no longer proof\"", font=F("SemiBold", 68), fill=WHITE)
+    d.text((x - 650, y - 398), "FTC CONSUMER ALERT", font=F("Bold", 60), fill=RED)
+    d.text((x - 700, y - 250), "Government", font=F("ExtraBold", 140), fill=WHITE)
+    d.text((x - 700, y - 90), "imposter scam", font=F("ExtraBold", 140), fill=WHITE)
+    d.text((x - 700, y + 130), "Published December 17, 2026", font=F("SemiBold", 68), fill=GREY)
+    d.text((x - 700, y + 250), "\"That's a lie", font=F("SemiBold", 76), fill=WHITE)
+    d.text((x - 700, y + 345), "and it's a scam.\"", font=F("SemiBold", 76), fill=WHITE)
 
-def i_swap(d):
+def i_text(d):
     x, y = CX * S, CY * S
-    person(d, x - 380, y - 120, DIM, 1.8)
-    person(d, x + 380, y - 120, WHITE, 1.8)
-    d.rounded_rectangle([x + 190, y - 470, x + 570, y - 130], 30, outline=RED, width=14)
-    for k in range(4):
-        d.line([(x + 190, y - 400 + k * 80), (x + 570, y - 400 + k * 80)], fill=RED, width=5)
-    d.line([(x - 120, y - 120), (x + 110, y - 120)], fill=RED, width=22)
-    d.polygon([(x + 170, y - 120), (x + 90, y - 180), (x + 90, y - 60)], fill=RED)
-    ctext(d, (x - 380, y + 420), "SCAMMER", F("Bold", 60), GREY)
-    ctext(d, (x + 380, y + 420), "STOLEN FACE", F("Bold", 60), RED)
-    for k, h in enumerate([40, 90, 150, 70, 120, 50, 100, 30]):
-        bx = x - 250 + k * 66
-        d.rounded_rectangle([bx, y + 560 - h // 2 + 40, bx + 34, y + 560 + h // 2 + 40], 14, fill=WHITE)
+    ctext(d, (x, y - 620), "Unknown number", F("Bold", 64), GREY)
+    bubble(d, [x - 760, y - 480, x + 560, y + 120], PANEL, WHITE, "l")
+    d.text((x - 690, y - 430), "ALERT: fraudulent", font=F("SemiBold", 100), fill=WHITE)
+    d.text((x - 690, y - 300), "charge on your", font=F("SemiBold", 100), fill=WHITE)
+    d.text((x - 690, y - 170), "account. Call now:", font=F("SemiBold", 100), fill=WHITE)
+    d.text((x - 690, y - 40), "555-0100", font=F("ExtraBold", 100), fill=RED)
+    tag(d, y + 420)
 
-def i_robot(d):
-    x, y = CX * S + 330, CY * S
-    d.line([(x, y - 480), (x, y - 340)], fill=WHITE, width=16); d.ellipse([x - 40, y - 550, x + 40, y - 470], fill=RED)
-    d.rounded_rectangle([x - 340, y - 340, x + 340, y + 280], 90, fill=PANEL, outline=WHITE, width=12)
-    d.ellipse([x - 220, y - 180, x - 70, y - 30], fill=RED); d.ellipse([x + 70, y - 180, x + 220, y - 30], fill=RED)
-    d.rounded_rectangle([x - 180, y + 90, x + 180, y + 150], 30, fill=WHITE)
-    for k, t in enumerate(["age", "job", "family", "savings"]):
-        py = y - 400 + k * 210
-        d.rounded_rectangle([x - 1130, py, x - 620, py + 150], 75, fill=BG, outline=GREY, width=8)
-        ctext(d, (x - 875, py + 28), t, F("SemiBold", 80), WHITE)
-        d.line([(x - 600, py + 75), (x - 420, py + 75)], fill=RED, width=14)
-
-def i_tell(d):
-    x, y = CX * S - 60, CY * S - 60
-    d.ellipse([x - 380, y - 380, x + 380, y + 380], fill=PANEL, outline=WHITE, width=40)
-    d.line([(x + 280, y + 280), (x + 560, y + 560)], fill=WHITE, width=70)
-    ctext(d, (x, y - 190), "!", F("ExtraBold", 380), RED)
-
-def i_three(d):
+def i_popup(d):
     x, y = CX * S, CY * S
-    for k, t in enumerate(["Move to an encrypted chat app", "Share your screen", "Put money in an \"investment\""]):
-        py = y - 480 + k * 340
-        d.rounded_rectangle([x - 820, py, x + 820, py + 250], 60, fill=PANEL, outline=GREY, width=6)
-        d.ellipse([x - 770, py + 45, x - 610, py + 205], fill=RED)
-        ctext(d, (x - 690, py + 62), str(k + 1), F("ExtraBold", 110), WHITE)
-        d.text((x - 560, py + 78), t, font=F("SemiBold", 78), fill=WHITE)
+    d.rounded_rectangle([x - 780, y - 520, x + 780, y + 380], 40, fill=PANEL, outline=WHITE, width=10)
+    d.rounded_rectangle([x - 780, y - 520, x + 780, y - 400], 40, fill=DIM)
+    for k, c in enumerate([RED, GREY, GREY]):
+        d.ellipse([x - 720 + k * 90, y - 490, x - 660 + k * 90, y - 430], fill=c)
+    d.polygon([(x, y - 340), (x - 170, y - 60), (x + 170, y - 60)], fill=RED)
+    ctext(d, (x, y - 290), "!", F("ExtraBold", 200), WHITE)
+    ctext(d, (x, y - 10), "Something is wrong.", F("ExtraBold", 110), WHITE)
+    ctext(d, (x, y + 150), "Call 555-0100", F("ExtraBold", 130), RED)
+    tag(d, y + 470)
+
+def i_caller(d):
+    x, y = CX * S, CY * S
+    d.ellipse([x - 480, y - 620, x + 480, y + 340], fill=PANEL, outline=DIM, width=10)
+    person(d, x, y - 160, WHITE, 1.9)
+    d.rounded_rectangle([x - 640, y + 260, x + 640, y + 520], 50, fill=RED)
+    ctext(d, (x, y + 300), "\"FTC CHAIRMAN\"", F("ExtraBold", 140), WHITE)
+    d.ellipse([x + 330, y - 640, x + 590, y - 380], fill=WHITE)
+    ctext(d, (x + 460, y - 640), "?", F("ExtraBold", 210), RED)
+
+def i_promise(d):
+    x, y = CX * S, CY * S
+    for k, (t, c) in enumerate([("\"You are in trouble.\"", RED), ("\"I can clear your name.\"", WHITE), ("\"I can secure your money.\"", WHITE)]):
+        py = y - 520 + k * 360
+        d.rounded_rectangle([x - 820, py, x + 820, py + 270], 70, fill=PANEL, outline=c, width=8)
+        ctext(d, (x, py + 78), t, F("ExtraBold", 104), c)
+
+def i_send(d):
+    x, y = CX * S, CY * S
+    box(d, x - 360, y + 60, 0.72)
+    d.line([(x + 60, y + 120), (x + 420, y + 120)], fill=RED, width=36)
+    d.polygon([(x + 540, y + 120), (x + 400, y + 20), (x + 400, y + 220)], fill=RED)
+    person(d, x + 700, y + 40, DIM, 1.0)
+    ctext(d, (x, y - 560), "IF...", F("ExtraBold", 260), WHITE)
+
+def i_lie(d):
+    x, y = CX * S, CY * S
+    box(d, x, y + 260, 0.8, cash=False)
+    d.rounded_rectangle([x - 620, y - 620, x + 620, y - 220], 50, outline=RED, width=40)
+    ctext(d, (x, y - 610), "A LIE", F("ExtraBold", 330), RED)
+    ctext(d, (x, y + 300), "EMPTY", F("ExtraBold", 150), GREY)
+
+def i_never(d):
+    x, y = CX * S, CY * S
+    ctext(d, (x, y - 610), "THE FTC WILL NEVER SAY", F("Bold", 76), GREY)
+    for k, t in enumerate(["Withdraw your money", "Mail it", "Give it to a courier"]):
+        py = y - 470 + k * 335
+        d.rounded_rectangle([x - 820, py, x + 820, py + 270], 60, fill=PANEL, outline=GREY, width=6)
+        d.ellipse([x - 760, py + 45, x - 580, py + 225], fill=RED)
+        d.line([(x - 715, py + 90), (x - 625, py + 180)], fill=WHITE, width=30)
+        d.line([(x - 625, py + 90), (x - 715, py + 180)], fill=WHITE, width=30)
+        d.text((x - 520, py + 80), t, font=F("ExtraBold", 96), fill=WHITE)
 
 def i_stop(d):
     x, y = CX * S, CY * S
@@ -127,16 +137,17 @@ def i_stop(d):
     r = 430
     pts = [(x + r * math.cos(math.pi / 8 + k * math.pi / 4), y + r * math.sin(math.pi / 8 + k * math.pi / 4)) for k in range(8)]
     d.line(pts + [pts[0]], fill=WHITE, width=14)
-    ctext(d, (x, y - 250), "END", F("ExtraBold", 250), WHITE)
-    ctext(d, (x, y + 20), "THE CHAT", F("ExtraBold", 130), WHITE)
+    ctext(d, (x, y - 260), "HANG", F("ExtraBold", 250), WHITE)
+    ctext(d, (x, y + 10), "UP", F("ExtraBold", 250), WHITE)
 
-def i_talk(d):
+def i_gov(d):
     x, y = CX * S, CY * S
-    person(d, x - 420, y + 120, WHITE, 1.6)
-    person(d, x + 420, y + 120, GREY, 1.6)
-    bubble(d, [x - 520, y - 600, x + 120, y - 300], PANEL, WHITE, "l")
-    for k in range(3):
-        d.ellipse([x - 370 + k * 150, y - 490, x - 290 + k * 150, y - 410], fill=WHITE)
+    d.rounded_rectangle([x - 800, y - 330, x + 800, y + 90], 210, fill=WHITE)
+    d.ellipse([x - 720, y - 250, x - 460, y + 10], outline=BG, width=30)
+    d.line([(x - 500, y - 30), (x - 420, y + 50)], fill=BG, width=34)
+    d.text((x - 360, y - 290), ".gov", font=F("ExtraBold", 330), fill=RED)
+    ctext(d, (x, y + 220), "Find the number yourself.", F("ExtraBold", 110), WHITE)
+    ctext(d, (x, y + 390), "Not from the caller.", F("SemiBold", 96), GREY)
 
 def i_end(d):
     x, y = CX * S, CY * S
@@ -147,18 +158,18 @@ def i_end(d):
 
 # (caption, highlighted word(s), illustration, seconds)
 SCENES = [
-    ("Picture this. Weeks of chatting with someone online.", ["Weeks"], i_chat, 3.6),
-    ("Something feels off, so you ask for a video call.", ["video", "call."], i_ask, 3.2),
-    ("They call. A face. A voice. One minute.", ["One", "minute."], i_call, 3.2),
-    ("Feels like proof, right?", ["proof,"], i_proof, 2.6),
-    ("This month Google warned: it is not.", ["Google"], i_advisory, 3.4),
-    ("Scammers now use real-time face swaps and voice cloning on live calls.", ["face", "swaps"], i_swap, 3.8),
-    ("AI writes the sweet messages, using your age, job and family.", ["AI"], i_robot, 3.6),
-    ("The tell is what comes next.", ["tell"], i_tell, 2.8),
-    ("A push to an encrypted chat app, to share your screen, or to invest.", ["invest."], i_three, 4.0),
-    ("Pressured like that? Google's advice: end the conversation.", ["end"], i_stop, 3.6),
-    ("Our tip: tell someone you trust.", ["trust."], i_talk, 2.8),
-    ("Send this to a friend who dates online. Follow @aiscamalert.", ["Follow"], i_end, 3.6),
+    ("\"Put your money in a shoebox and mail it to me.\"", ["shoebox"], i_hook, 3.4),
+    ("A real scam. The FTC warned about it on December 17.", ["FTC"], i_advisory, 3.6),
+    ("It starts with a call or text about a fraudulent charge.", ["fraudulent"], i_text, 3.6),
+    ("Or a pop-up on your computer with a number to call.", ["pop-up"], i_popup, 3.4),
+    ("Either way, you end up on the phone with \"the chairman of the FTC\".", ["chairman"], i_caller, 4.0),
+    ("He says you are in trouble. But he can clear your name and secure your money.", ["trouble."], i_promise, 4.2),
+    ("If you put it all in a shoebox and send it to him.", ["If"], i_send, 3.4),
+    ("The FTC says that is a lie. The scammers will steal your money.", ["lie."], i_lie, 3.8),
+    ("The tell: the FTC will never tell you to withdraw money, mail it, or give it to a courier.", ["never"], i_never, 4.6),
+    ("A strange call from \"the government\"? Hang up.", ["Hang", "up."], i_stop, 3.2),
+    ("Check the official .gov website for contact information.", [".gov"], i_gov, 3.6),
+    ("Send this to someone who always picks up. Follow @aiscamalert.", ["Follow"], i_end, 3.6),
 ]
 
 
@@ -242,21 +253,21 @@ def status_card():
     img = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(img)
     m = 110
     d.rectangle([m, 330, m + 12, 372], fill=RED)
-    d.text((m + 30, 328), "FOR PARENTS", font=F("Bold", 38), fill=RED)
-    y = 520
-    for text, col in [("Gifting a kid a phone or tablet?", WHITE), ("Add 3 safety steps.", RED)]:
-        f = F("ExtraBold", 104)
+    d.text((m + 30, 328), "FTC WARNING", font=F("Bold", 38), fill=RED)
+    y = 500
+    for text, col in [("\"Put your money in a shoebox and mail it.\"", WHITE), ("That call is a scam.", RED)]:
+        f = F("ExtraBold", 100)
         for line in layout(d, text, f, W - 2 * m):
-            d.text((m, y), " ".join(line), font=f, fill=col); y += 116
+            d.text((m, y), " ".join(line), font=f, fill=col); y += 112
     y += 60
     f = F("SemiBold", 52)
-    for line in layout(d, "Set parental controls, talk about scams and set strong passwords before it is unwrapped.", f, W - 2 * m):
+    for line in layout(d, "A strange call from \"the government\"? Hang up and check the official .gov website for contact information.", f, W - 2 * m):
         d.text((m, y), " ".join(line), font=f, fill=WHITE); y += 68
     y += 36
-    d.text((m, y), "Source: FTC consumer alert, December 7, 2026", font=F("SemiBold", 32), fill=GREY)
+    d.text((m, y), "Source: FTC consumer alert, December 17, 2026", font=F("SemiBold", 32), fill=GREY)
     d.text((m, 1480), "Follow @aiscamalert", font=F("ExtraBold", 60), fill=WHITE)
     d.text((m, 1560), "on Instagram", font=F("SemiBold", 40), fill=GREY)
-    img.save(f"{OUT}/whatsapp_status_sat.jpg", quality=92)
+    img.save(f"{OUT}/whatsapp_status_wed.jpg", quality=92)
 
 
 def sheet(keys):
@@ -264,11 +275,11 @@ def sheet(keys):
     spec = importlib.util.spec_from_file_location("render", os.path.join(os.path.dirname(__file__), "render.py"))
     r = importlib.util.module_from_spec(spec); spec.loader.exec_module(r)
     tw, th, pad, lab = 270, 338, 18, 46
-    rows = [("1. Mon Dec 14  |  Reel: A video call is not proof (keyframes)", keys, (190, 338))]
+    rows = [("1. Wed Dec 23  |  Reel: The shoebox call is a scam (keyframes)", keys, (190, 338))]
     for i, p in enumerate(r.POSTS):
         fs = [f"{OUT}/{p['slug']}_{k}.jpg" for k in range(1, len(p["slides"]) + 1)]
         rows.append((f"{i + 2}. {r.DAYS[i]}  |  {p['series']}", fs, (tw, th)))
-    rows.append(("WhatsApp status card (for Sat Dec 19)", [f"{OUT}/whatsapp_status_sat.jpg"], (190, 338)))
+    rows.append(("WhatsApp status card (for Wed Dec 23)", [f"{OUT}/whatsapp_status_wed.jpg"], (190, 338)))
     width = pad + 13 * (190 + pad)
     sh = Image.new("RGB", (width, pad + len(rows) * (th + lab + pad)), (40, 40, 44)); d = ImageDraw.Draw(sh)
     for ri, (label, fs, (w, h)) in enumerate(rows):
