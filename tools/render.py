@@ -220,8 +220,8 @@ POSTS = [
     {
         "slug": "3_fri_scam_check_prompts", "series": "Scam check prompts",
         "slides": [
-            {"kind": "cover", "head": [("4 prompts for the scams", WHITE), ("the FTC flagged this month.", RED)],
-             "size": 96, "sub": "Copy one, add your details, and ask any AI assistant for a second opinion."},
+            {"kind": "cover", "head": [("4 prompts to sanity-check", WHITE), ("a call, pop-up, job offer or check.", RED)],
+             "size": 92, "sub": "Our prompts. The scams they cover are described in FTC consumer alerts this month."},
             {"kind": "prompt", "title": "1. A call from \"the government\"",
              "text": "A caller said they are from a government agency and that I must send or move my money. Here is what they said: [what they said]. What are the signs this is a scam, and how do I find the agency's real contact details myself?",
              "size": 44},
@@ -232,13 +232,13 @@ POSTS = [
              "text": "I got this job offer out of the blue: [the message]. Which parts are warning signs, and how can I check the company is real before I reply?",
              "size": 46},
             {"kind": "prompt", "title": "4. A check from a stranger",
-             "text": "Someone sent me a check and asked me to deposit it and send part of the money to someone else: [the details]. Explain how fake check scams work and what I should do.",
+             "text": "Someone sent me a check and asked me to deposit it and send part of the money to someone else: [the details]. Explain how fake check scams work and which warning signs to look for.",
              "size": 44},
-            {"kind": "points", "title": "Read this before you rely on it", "items": [
+            {"kind": "points", "title": "Our tips: read before you rely on it", "items": [
                 "The AI's answer is a second opinion, not proof.",
                 "The real check is contacting the company or agency through a channel you already trust.",
                 "Never paste passwords, card numbers or ID numbers into a chat."],
-             "size": 44, "note": "Scams described in FTC consumer alerts of December 14 and December 17, 2026 (consumer.ftc.gov)."},
+             "size": 44, "note": "The prompts and tips are ours. The scams are described in FTC consumer alerts of December 14 and December 17, 2026 (consumer.ftc.gov)."},
             {"kind": "cta", "head": [("Save these 4 prompts.", WHITE), ("Share them at the family table.", RED)],
              "sub": "Follow @aiscamalert for the newest warnings as they are published."},
         ],
@@ -268,7 +268,7 @@ POSTS = [
             {"kind": "cover", "head": [("\"Your bank\" calls.", WHITE), ("Then it transfers you to the \"FBI\".", RED)],
              "size": 96, "sub": "FBI San Diego, December 2, 2026."},
             {"kind": "points", "title": "How it works", "items": [
-                "A caller claims to be from your bank or card company and says you are a suspect in a federal case.",
+                "A caller claims to be from your bank or card company and says you are a suspect or person of interest in a larger criminal case.",
                 "You are transferred to a fake FBI agent, who may give a badge number and threaten arrest or frozen assets.",
                 "They demand fees or a transfer to a \"secure account\", and push you to act fast and tell no one."],
              "size": 42,

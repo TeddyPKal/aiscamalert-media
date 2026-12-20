@@ -11,18 +11,18 @@ VOICE, SPEED, SR = "am_michael", 1.05, 24000
 # (caption, highlight, illustration, spoken text). Write AI and FTC without full stops.
 SCENES = [
     (c, h, i, sp) for (c, h, i, _), sp in zip(reel.SCENES, [
-        "Put your money in a shoebox, and mail it to me.",
+        "A caller says, put your money in a shoebox and mail it.",
         "A real scam. The FTC warned about it on December 17th.",
         "It starts with a call or text about a fraudulent charge.",
         "Or a pop-up on your computer with a number to call.",
         "Either way, you end up on the phone with someone claiming to be the chairman of the FTC.",
-        "He says you're in trouble. But he can clear your name and secure your money.",
+        "He says you're in trouble, but he can clear your name and secure your money.",
         "If you put it all in a shoebox and send it to him.",
         "The FTC says that's a lie. The scammers will steal your money.",
         "The tell: the FTC will never tell you to withdraw money, mail it, or give it to a courier.",
         "A strange call from the government? Hang up.",
         "Check the official dot gov website for contact information.",
-        "Send this to someone who always picks up. Follow AI Scam Alert.",
+        "Send this to someone who always picks up.",
     ])
 ]
 

@@ -52,18 +52,19 @@ def i_hook(d):
     ctext(d, (x, y - 630), "\"Put your money", F("ExtraBold", 132), BG)
     ctext(d, (x, y - 480), "in a shoebox and", F("ExtraBold", 132), BG)
     ctext(d, (x, y - 330), "mail it to me.\"", F("ExtraBold", 132), RED)
-    box(d, x, y + 330, 0.9)
+    box(d, x, y + 250, 0.82)
+    tag(d, y + 590)
 
 def i_advisory(d):
     x, y = CX * S, CY * S
     d.rounded_rectangle([x - 780, y - 480, x + 780, y + 480], 50, fill=PANEL, outline=GREY, width=8)
     d.rectangle([x - 700, y - 390, x - 680, y - 310], fill=RED)
     d.text((x - 650, y - 398), "FTC CONSUMER ALERT", font=F("Bold", 60), fill=RED)
-    d.text((x - 700, y - 250), "Government", font=F("ExtraBold", 140), fill=WHITE)
-    d.text((x - 700, y - 90), "imposter scam", font=F("ExtraBold", 140), fill=WHITE)
-    d.text((x - 700, y + 130), "Published December 17, 2026", font=F("SemiBold", 68), fill=GREY)
-    d.text((x - 700, y + 250), "\"That's a lie", font=F("SemiBold", 76), fill=WHITE)
-    d.text((x - 700, y + 345), "and it's a scam.\"", font=F("SemiBold", 76), fill=WHITE)
+    d.text((x - 700, y - 270), "Scammers are still", font=F("ExtraBold", 104), fill=WHITE)
+    d.text((x - 700, y - 150), "pretending to be Chairman", font=F("ExtraBold", 104), fill=WHITE)
+    d.text((x - 700, y - 30), "Andrew Ferguson", font=F("ExtraBold", 104), fill=WHITE)
+    d.text((x - 700, y + 150), "Published December 17, 2026", font=F("SemiBold", 68), fill=GREY)
+    d.text((x - 700, y + 290), "\"That's a lie.\"", font=F("SemiBold", 84), fill=WHITE)
 
 def i_text(d):
     x, y = CX * S, CY * S
@@ -102,6 +103,7 @@ def i_promise(d):
         py = y - 520 + k * 360
         d.rounded_rectangle([x - 820, py, x + 820, py + 270], 70, fill=PANEL, outline=c, width=8)
         ctext(d, (x, py + 78), t, F("ExtraBold", 104), c)
+    tag(d, y + 540)
 
 def i_send(d):
     x, y = CX * S, CY * S
@@ -158,7 +160,7 @@ def i_end(d):
 
 # (caption, highlighted word(s), illustration, seconds)
 SCENES = [
-    ("\"Put your money in a shoebox and mail it to me.\"", ["shoebox"], i_hook, 3.4),
+    ("A caller says: put your money in a shoebox and mail it.", ["shoebox"], i_hook, 3.4),
     ("A real scam. The FTC warned about it on December 17.", ["FTC"], i_advisory, 3.6),
     ("It starts with a call or text about a fraudulent charge.", ["fraudulent"], i_text, 3.6),
     ("Or a pop-up on your computer with a number to call.", ["pop-up"], i_popup, 3.4),
@@ -255,7 +257,7 @@ def status_card():
     d.rectangle([m, 330, m + 12, 372], fill=RED)
     d.text((m + 30, 328), "FTC WARNING", font=F("Bold", 38), fill=RED)
     y = 500
-    for text, col in [("\"Put your money in a shoebox and mail it.\"", WHITE), ("That call is a scam.", RED)]:
+    for text, col in [("Asked to mail your money in a shoebox?", WHITE), ("That call is a scam.", RED)]:
         f = F("ExtraBold", 100)
         for line in layout(d, text, f, W - 2 * m):
             d.text((m, y), " ".join(line), font=f, fill=col); y += 112
