@@ -202,18 +202,17 @@ POSTS = [
                          "Shop now:",
                          "http://brand-outlet-deals.example"],
              "ask": "How many red flags can you find?"},
-            {"kind": "points", "title": "The 3 red flags", "items": [
+            {"kind": "points", "title": "The 2 red flags", "items": [
                 "A brand-name product at an unusually low price. The FTC says that can lead to a knockoff, a poor-quality item, or nothing at all.",
-                "A seller you have never bought from. The FTC says scammers impersonate real companies in social media ads.",
-                "Our tip: \"today only\" and \"3 left\" are there to rush you. Slow down."],
-             "size": 42,
-             "note": "Illustrative example with a made-up seller. Red flags 1 and 2 are from the FTC consumer alert of December 21, 2026."},
+                "A seller you have never bought from. The FTC says scammers impersonate real companies in social media ads."],
+             "size": 46,
+             "note": "Illustrative example with a made-up seller. Both red flags are from the FTC consumer alert of December 21, 2026."},
             {"kind": "points", "title": "What the FTC says to do", "items": [
                 "Research the seller. Search its name and the ad's URL with words like \"complaint\" or \"scam\".",
                 "Find the item on the company's own website, using a URL you know is real, not the link in the ad.",
                 "Keep records: what you ordered, when, and how you paid."],
              "size": 44, "note": "Source: FTC, \"A last-minute reminder about how to avoid holiday shopping scams online\", December 21, 2026."},
-            {"kind": "cta", "head": [("How many did you catch?", WHITE), ("Tell us below.", RED)],
+            {"kind": "cta", "head": [("Did you catch both?", WHITE), ("Check the next ad the same way.", RED)],
              "sub": "New Spot the Scam every week. Follow @aiscamalert so you see the next one."},
         ],
     },
@@ -268,10 +267,10 @@ POSTS = [
             {"kind": "cover", "head": [("The \"agent\" shows FBI credentials.", WHITE), ("They can be made with AI.", RED)],
              "size": 92, "sub": "FBI Atlanta, December 2026."},
             {"kind": "points", "title": "What FBI Atlanta says", "items": [
-                "Scammers use AI to create fake FBI credentials and to spoof official phone numbers.",
-                "It often starts with an unsolicited call that claims to be from a bank, then a transfer to a fake agent.",
-                "The fake agent may threaten arrest, cite fake warrants, and demand \"bond\" money or a transfer to a \"secure account\"."],
-             "size": 42,
+                "Scammers impersonating FBI agents use AI to create fake FBI credentials.",
+                "They also use it to spoof official phone numbers and make the impersonation look legitimate.",
+                "Victims may be told to keep the call secret or to use encrypted messaging apps."],
+             "size": 44,
              "note": "Source: FBI Atlanta, \"FBI Atlanta Warns Public of FBI Agent Impersonation Scams Using Fake Credentials\", December 2026."},
             {"kind": "points", "title": "In the FBI's words", "items": [
                 "\"The FBI will never demand payment, threaten arrest for failure to pay, or instruct anyone to transfer money for safekeeping.\""],
