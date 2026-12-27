@@ -189,101 +189,100 @@ def letter(d, s):
 
 KIND = {"cover": cover, "points": points, "stat": stat, "sms": sms, "cta": cta, "prompt": prompt, "letter": letter}
 
-# Week 2026-w52 (Mon Dec 21 to Sun Dec 27). Mon and Tue were already scheduled. Post 1 is a Reel, built by tools/reel.py.
-DAYS = ["Thu Dec 24", "Fri Dec 25", "Sat Dec 26", "Sun Dec 27"]
+# Week 2026-w53 (Mon Dec 28 to Sun Jan 3). Mon was already scheduled; Sat is left open. Post 1 is a Reel, built by tools/reel_passport.py.
+DAYS = ["Wed Dec 30", "Thu Dec 31", "Fri Jan 1", "Sun Jan 3"]
 G = "Source: Google, \"Our latest fraud and scams advisory\", December 10, 2026."
 POSTS = [
     {
-        "slug": "2_thu_spot_the_scam", "series": "Spot the scam",
+        "slug": "2_wed_spot_the_scam", "series": "Spot the scam",
         "slides": [
-            {"kind": "sms", "title": "Dream remote job, or a scam?", "sender": "Unknown sender  |  ILLUSTRATIVE EXAMPLE",
-             "message": ["Hi! We saw your profile. Remote data entry, flexible hours, high pay.",
-                         "We will mail you a check for your equipment.",
-                         "Deposit it, then send part of the money on to our vendor.",
-                         "Reply YES to start today."],
+            {"kind": "sms", "title": "Dream deal, or a scam?", "sender": "Sponsored ad  |  ILLUSTRATIVE EXAMPLE",
+             "message": ["Big-brand sneakers. 90% OFF.",
+                         "Today only. Just 3 pairs left!",
+                         "Shop now:",
+                         "http://brand-outlet-deals.example"],
              "ask": "How many red flags can you find?"},
             {"kind": "points", "title": "The 3 red flags", "items": [
-                "An unexpected text about a job. The FTC says real employers will never contact you that way.",
-                "They send you a check to deposit, then tell you to send on part of the money. The FTC: \"That's always a scam.\"",
-                "The check is fake. When it bounces, the bank wants the full amount back from you."],
+                "A brand-name product at an unusually low price. The FTC says that can lead to a knockoff, a poor-quality item, or nothing at all.",
+                "A seller you have never bought from. The FTC says scammers impersonate real companies in social media ads.",
+                "Our tip: \"today only\" and \"3 left\" are there to rush you. Slow down."],
              "size": 42,
-             "note": "Illustrative example with a made-up sender. Red flags from the FTC consumer alert of December 14, 2026."},
-            {"kind": "points", "title": "What to do instead", "items": [
-                "Research the company. Search its name with words like \"complaint\", \"review\" or \"scam\".",
-                "Never bank on a \"cleared\" check.",
-                "Talk to someone you trust about the opportunity before you accept."],
-             "size": 44, "note": "Source: FTC, \"Avoiding work-from-home scams this holiday season\", December 14, 2026."},
+             "note": "Illustrative example with a made-up seller. Red flags 1 and 2 are from the FTC consumer alert of December 21, 2026."},
+            {"kind": "points", "title": "What the FTC says to do", "items": [
+                "Research the seller. Search its name and the ad's URL with words like \"complaint\" or \"scam\".",
+                "Find the item on the company's own website, using a URL you know is real, not the link in the ad.",
+                "Keep records: what you ordered, when, and how you paid."],
+             "size": 44, "note": "Source: FTC, \"A last-minute reminder about how to avoid holiday shopping scams online\", December 21, 2026."},
             {"kind": "cta", "head": [("How many did you catch?", WHITE), ("Tell us below.", RED)],
              "sub": "New Spot the Scam every week. Follow @aiscamalert so you see the next one."},
         ],
     },
     {
-        "slug": "3_fri_scam_check_prompts", "series": "Scam check prompts",
+        "slug": "3_thu_ai_romance_messages", "series": "New this month",
         "slides": [
-            {"kind": "cover", "head": [("4 prompts to sanity-check", WHITE), ("a call, pop-up, job offer or check.", RED)],
-             "size": 92, "sub": "Our prompts. The scams they cover are described in FTC consumer alerts this month."},
-            {"kind": "prompt", "title": "1. A call from \"the government\"",
-             "text": "A caller said they are from a government agency and that I must send or move my money. Here is what they said: [what they said]. What are the signs this is a scam, and how do I find the agency's real contact details myself?",
+            {"kind": "cover", "head": [("Romance scammers", WHITE), ("now use AI to write the messages.", RED)],
+             "size": 96, "sub": "Google fraud and scams advisory, December 10, 2026."},
+            {"kind": "points", "title": "What Google found", "items": [
+                "In the second half of 2026, scam networks were using advanced AI tools to target far more victims.",
+                "Scammers paste a target's details, such as age, job, family and estimated savings, into AI prompts to keep up weeks of personalized messages.",
+                "Asked for a video call, they use real-time face-swapping and voice-cloning software to join briefly as a stolen persona."],
+             "size": 40, "note": G},
+            {"kind": "points", "title": "Your defense", "items": [
+                "Google: a brief live video call is no longer proof of identity.",
+                "If a romantic interest pushes you to move to an encrypted chat app, share your screen, or transfer funds into an investment, end the conversation.",
+                "Our tip: tell a friend or relative about a new online relationship early."],
+             "size": 42, "note": "Points 1 and 2 are summarized from the safety tip in the same advisory. Point 3 is ours."},
+            {"kind": "cta", "head": [("Know someone", WHITE), ("dating online?", RED)],
+             "sub": "Send them this. Follow @aiscamalert for the newest warnings as they are published."},
+        ],
+    },
+    {
+        "slug": "4_fri_scam_check_prompts", "series": "Scam check prompts",
+        "slides": [
+            {"kind": "cover", "head": [("4 prompts to sanity-check", WHITE), ("an ad, a seller, a website or a new online match.", RED)],
+             "size": 88, "sub": "Our prompts. The scams they cover are described in December 2026 warnings from the FTC and Google."},
+            {"kind": "prompt", "title": "1. An ad with a huge markdown",
+             "text": "I saw this ad on social media: [the ad text and the web address]. What are the warning signs that it could be a scam, and how can I find the brand's real website myself?",
              "size": 44},
-            {"kind": "prompt", "title": "2. A pop-up with a number to call",
-             "text": "A warning popped up on my computer telling me to call a phone number. It says: [the warning]. Could this be a scam, and what is the safe thing to do without calling that number?",
+            {"kind": "prompt", "title": "2. A seller you do not know",
+             "text": "I want to buy from a seller I have never used: [the seller's name and web address]. What should I search for to check it, and which records should I keep if I buy?",
              "size": 44},
-            {"kind": "prompt", "title": "3. A job offer by text",
-             "text": "I got this job offer out of the blue: [the message]. Which parts are warning signs, and how can I check the company is real before I reply?",
-             "size": 46},
-            {"kind": "prompt", "title": "4. A check from a stranger",
-             "text": "Someone sent me a check and asked me to deposit it and send part of the money to someone else: [the details]. Explain how fake check scams work and which warning signs to look for.",
+            {"kind": "prompt", "title": "3. A \"government\" website",
+             "text": "I searched for a government service and landed on this site: [the web address]. How can I tell if it is the official site, and how do I find the official one myself?",
+             "size": 44},
+            {"kind": "prompt", "title": "4. A new online match",
+             "text": "Someone I met online is asking me to [move to another app / share my screen / invest money]. Here is what they wrote: [the message]. Which parts are warning signs?",
              "size": 44},
             {"kind": "points", "title": "Our tips: read before you rely on it", "items": [
                 "The AI's answer is a second opinion, not proof.",
-                "The real check is contacting the company or agency through a channel you already trust.",
+                "The real check is reaching the company or agency through a channel you already trust.",
                 "Never paste passwords, card numbers or ID numbers into a chat."],
-             "size": 44, "note": "The prompts and tips are ours. The scams are described in FTC consumer alerts of December 14 and December 17, 2026 (consumer.ftc.gov)."},
-            {"kind": "cta", "head": [("Save these 4 prompts.", WHITE), ("Share them at the family table.", RED)],
+             "size": 44, "note": "The prompts and tips are ours. The scams are described in FTC consumer alerts of December 21 and 22, 2026 and Google's advisory of December 10, 2026."},
+            {"kind": "cta", "head": [("Save these 4 prompts.", WHITE), ("Use them before you click.", RED)],
              "sub": "Follow @aiscamalert for the newest warnings as they are published."},
         ],
     },
     {
-        "slug": "4_sat_tax_season_scams", "series": "New this month",
+        "slug": "5_sun_scam_alert_5", "series": "Scam alert 5",
         "slides": [
-            {"kind": "cover", "head": [("Next on the scam calendar:", WHITE), ("fake tax agency messages.", RED)],
-             "size": 96, "sub": "Google fraud and scams advisory, December 10, 2026."},
-            {"kind": "points", "title": "What Google says", "items": [
-                "Seasonal scams run through the holiday shopping season and into the new year.",
-                "Scammers pose as tax agencies or payroll providers to steal logins and tax refunds.",
-                "They also misuse AI to quickly create convincing copycat online shops."],
-             "size": 44, "note": G},
-            {"kind": "points", "title": "Your defense", "items": [
-                "Go directly to official retailer, carrier and government websites. Skip the links in unexpected texts and urgent emails.",
-                "Never send tax documents or Social Security numbers in reply to an unsolicited email or message.",
-                "Donating at year end? Verify the organization through trusted charity evaluators first."],
-             "size": 42, "note": "Summarized from the safety tip in the same advisory."},
-            {"kind": "cta", "head": [("Filing taxes in the new year?", WHITE), ("Save this first.", RED)],
-             "sub": "Follow @aiscamalert for the newest warnings as they are published."},
-        ],
-    },
-    {
-        "slug": "5_sun_scam_alert_4", "series": "Scam alert 4",
-        "slides": [
-            {"kind": "cover", "head": [("\"Your bank\" calls.", WHITE), ("Then it transfers you to the \"FBI\".", RED)],
-             "size": 96, "sub": "FBI San Diego, December 2, 2026."},
-            {"kind": "points", "title": "How it works", "items": [
-                "A caller claims to be from your bank or card company and says you are a suspect or person of interest in a larger criminal case.",
-                "You are transferred to a fake FBI agent, who may give a badge number and threaten arrest or frozen assets.",
-                "They demand fees or a transfer to a \"secure account\", and push you to act fast and tell no one."],
+            {"kind": "cover", "head": [("The \"agent\" shows FBI credentials.", WHITE), ("They can be made with AI.", RED)],
+             "size": 92, "sub": "FBI Atlanta, December 2026."},
+            {"kind": "points", "title": "What FBI Atlanta says", "items": [
+                "Scammers use AI to create fake FBI credentials and to spoof official phone numbers.",
+                "It often starts with an unsolicited call that claims to be from a bank, then a transfer to a fake agent.",
+                "The fake agent may threaten arrest, cite fake warrants, and demand \"bond\" money or a transfer to a \"secure account\"."],
              "size": 42,
-             "note": "The FBI says scammers increasingly use new technologies to create realistic video or audio of officials."},
-            {"kind": "stat", "big": ["32,424"], "size": 250,
-             "line": "victims of government impersonation scams nationwide, with losses of nearly $800 million.",
-             "sub": "Figures from the 2025 IC3 Annual Report.",
-             "source": "Source: FBI San Diego, \"FBI San Diego Warns of Ongoing FBI Agent Impersonation Scams\", December 2, 2026."},
+             "note": "Source: FBI Atlanta, \"FBI Atlanta Warns Public of FBI Agent Impersonation Scams Using Fake Credentials\", December 2026."},
+            {"kind": "points", "title": "In the FBI's words", "items": [
+                "\"The FBI will never demand payment, threaten arrest for failure to pay, or instruct anyone to transfer money for safekeeping.\""],
+             "size": 56, "note": "Quoted from the same FBI Atlanta release."},
             {"kind": "points", "title": "Your defense", "items": [
-                "FBI San Diego: \"If someone contacts you claiming to be an FBI agent, hang up.\"",
-                "Look up the agency's official number yourself and verify.",
-                "Never send money to someone claiming to be a federal agent."],
-             "size": 44, "note": "Summarized from the tips in the same FBI release. Report at ic3.gov."},
+                "Never send money, gift cards, cryptocurrency or valuables to someone claiming to be a federal law enforcement officer.",
+                "Never use phone numbers or links a suspicious caller gives you. Look up official contact information yourself.",
+                "Verify an agent's identity by contacting your local FBI field office directly."],
+             "size": 42, "note": "From the Protect Yourself list in the same FBI release. Report at ic3.gov."},
             {"kind": "cta", "head": [("New scam alert", WHITE), ("every Sunday.", RED)],
-             "sub": "Follow @aiscamalert and send this to someone who always picks up."},
+             "sub": "Follow @aiscamalert and send this to someone who trusts a badge."},
         ],
     },
 ]
