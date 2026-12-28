@@ -99,7 +99,7 @@ def words(lines,meta):
     """time every word from the pauses in the narration; '|' in a line marks a spoken pause"""
     o=[]
     for L,m in zip(lines,meta):
-        ps=[p for p in m["pauses"] if p[1]-p[0]>=.25]; parts=L.split("|"); assert len(parts)==len(ps)+1,(L,ps)
+        ps=[p for p in m["pauses"] if p[1]-p[0]>=.2]; parts=L.split("|"); assert len(parts)==len(ps)+1,(L,ps)
         e=[0]+[v for p in ps for v in p]+[m["speech"]-.05]; row=[]
         for k,p in enumerate(parts):
             a,b=e[2*k],e[2*k+1]; ws=p.split(); n=[len(w.strip(".,*"))+2 for w in ws]; tot=sum(n); q=0
