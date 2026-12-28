@@ -29,6 +29,17 @@ This overrides growth, trends and every other rule.
 - No personal legal, financial or medical advice. General safety steps from official sources (FTC, FBI, banks) are fine.
 - When in doubt, leave it out, and flag anything borderline to the owner instead of posting it.
 
+## Video only (owner's direction, 2026-12-28)
+
+This overrides anything below that mentions carousels or slides.
+
+- Every new post is a Reel. 4 a week: Monday, Wednesday, Friday, and the numbered "Scam alert" on Sunday.
+- Show, do not write. Something moves in every frame, the scene changes every 3 to 6 seconds, and the picture acts out the sentence being spoken.
+- Beyond the word-by-word caption, at most one short label or one large number at a time.
+- `tools/motion.py` is the engine (camera moves, public domain Earth map, timed captions, transitions). `tools/reel_badge.py` is the reference Reel: copy it and write new scenes, do not reuse the same ones each week.
+- Steps, from a work folder: `pip install cairocffi opencv-python-headless kokoro-onnx soundfile`; `npm pack three-globe us-atlas` and unpack each into `x_<file name>/` (Earth images from NASA, state lines from the U.S. Census); run the voice script (writes `vo.wav` and `vo.json`), then the mix script (writes `mix.wav`), then `python3 reel_badge.py stills` to check frames and `python3 reel_badge.py build` for the MP4.
+- Check for dead spots before posting: `ffmpeg -i reel.mp4 -vf freezedetect=n=0.0003:d=0.4 -f null -` should report none.
+
 ## Weekly mix (7 posts)
 
 - At least 1 Reel leading the week (from week 50, decided 2026-12-05), with carousels as save-worthy follow-ups
