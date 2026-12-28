@@ -40,6 +40,19 @@ This overrides anything below that mentions carousels or slides.
 - Steps, from a work folder: `pip install cairocffi opencv-python-headless kokoro-onnx soundfile`; `npm pack three-globe us-atlas` and unpack each into `x_<file name>/` (Earth images from NASA, state lines from the U.S. Census); run the voice script (writes `vo.wav` and `vo.json`), then the mix script (writes `mix.wav`), then `python3 reel_badge.py stills` to check frames and `python3 reel_badge.py build` for the MP4.
 - Check for dead spots before posting: `ffmpeg -i reel.mp4 -vf freezedetect=n=0.0003:d=0.4 -f null -` should report none.
 
+## Audience: global first (2026-12-28)
+
+This overrides the mix below where they differ.
+
+- Of the 4 weekly Reels, 3 are global and 1 may be country-specific (U.S., Jamaica and the Caribbean, or elsewhere).
+- Global test: would someone in Kingston, London, Lagos or Manila have seen this scam themselves? If it only works with a U.S. agency, bank, form or phone number, it is country-specific.
+- Open a global Reel on the situation (a message from your child, a code request, a parcel text), never on an agency or country. No dollar signs or country names in the hook.
+- The defense must work anywhere: hang up, call back on a number you already have, never share a code, agree a family word. Do not send viewers to a U.S.-only reporting site; say "report it to your local police or cybercrime unit".
+- Still name the real source and its country, small on screen and in the caption. Never present one country's figures as worldwide.
+- Look beyond U.S. sources: INTERPOL, Europol, the UK NCSC, Australia's Scamwatch, Singapore Police, the Canadian Anti-Fraud Centre, JaCIRT, and the safety pages of global apps such as WhatsApp. Every editorial and legal rule still applies: open the primary source before using it.
+- Global topics to research first: the "send me the 6-digit code" WhatsApp takeover; "Hi Mum, this is my new number"; a cloned voice of a family member; fake parcel texts; fake job offers by message; AI faces on romance video calls; fake celebrity investment videos (never name or show the celebrity).
+- Check recent posts first and do not repeat a topic. Compare global and country-specific Reels in the weekly numbers.
+
 ## Weekly mix (7 posts)
 
 - At least 1 Reel leading the week (from week 50, decided 2026-12-05), with carousels as save-worthy follow-ups
