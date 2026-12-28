@@ -153,7 +153,7 @@ def s7(g,t,d,b):
     if h>0 and t<1: g.circ(0,370,105+190*out(at(t,.45,.4)),st=RED,lw=10,a=1-at(t,.45,.4))
     g.pop(); tag(g,1-at(t,.6,.2)) 
 def s7b(g,t,d,b):
-    X=W/2; q="local FBI field office"; n=int(cl(t/1.35)*len(q)); g.shadow(X-470,330,940,150,75); g.box(X-470,330,940,150,75,f=WHITE); g.circ(X-395,398,26,st=(.3,.34,.45),lw=9); g.poly([(X-376,417),(X-355,440)],st=(.3,.34,.45),lw=10,close=False); g.text(q[:n],X-320,424,64,(.07,.09,.16),"Bold",al="l"); cx=X-314+g.tw(q[:n],64,"Bold")
+    X=W/2; q="fbi.gov field offices"; n=int(cl(t/1.35)*len(q)); g.shadow(X-470,330,940,150,75); g.box(X-470,330,940,150,75,f=WHITE); g.circ(X-395,398,26,st=(.3,.34,.45),lw=9); g.poly([(X-376,417),(X-355,440)],st=(.3,.34,.45),lw=10,close=False); g.text(q[:n],X-320,424,64,(.07,.09,.16),"Bold",al="l"); cx=X-314+g.tw(q[:n],64,"Bold")
     if t%.5<.3: g.box(cx,365,6,78,3,f=RED)
     p=out(at(t,.6,.45)); tc=wt(6,"call")-S7b
     if p>0:
@@ -171,7 +171,7 @@ def s8(g,t,d,b):
         g.person(X+x,y,1.05,(.55,.70,.95)); u=cl((t-.25-k*.22)/.5)
         if 0<u<1: e=ease(u); px,py=lerp(X-150,X+x,e),lerp(780,y-20,e)-160*e*(1-e)*2; g.push(px,py,1,-.3); g.poly([(-60,-45),(75,0),(-60,45),(-30,0)],f=RED); g.pop()
         if u>=1: g.check(X+x+75,y-95,40,at(t,.75+k*.22,.3))
-    g.pop()
+    tag(g); g.pop()
     if q>0:
         g.push(0,900*(1-q)); g.glow(X,740,520,RED,.28+.06*math.sin(t*6)); g.push(X,610,1.25*(1+.02*math.sin(t*4))); shield(g,0,0,1.0,1); g.x(0,0,120,at(t,tf+.25,.35),lw=26,c=WHITE); g.pop(); g.text("@aiscamalert",X,955,132); tp=tf+.75; k=1-.1*math.sin(math.pi*at(t,tp,.2)); dn=t>tp+.1; g.push(X,1085,k); g.box(-210,-62,420,124,62,f=RED if not dn else (.25,.30,.42)); g.text("Follow" if not dn else "Following",0,22,62); g.pop(); g.text("New scam alert every Sunday",X,1230,44,GREY,"SemiBold"); g.pop()
 S2b=wt(1,"using")-.12; S6=M[5]["start"]+M[5]["pauses"][1 if M[5]["pauses"][0][1]-M[5]["pauses"][0][0]<.25 else 0][1]-.18; S7b=M[6]["start"]+M[6]["pauses"][0][1]-.15; TOTAL=M[7]["start"]+M[7]["dur"]+.4
