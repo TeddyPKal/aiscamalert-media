@@ -57,13 +57,13 @@ This overrides the mix below where they differ.
 
 A storytelling test for 2 of the 4 weekly Reels. The other 2 use the normal format, for comparison.
 
-- How it works: each line answers the last question and raises a new one, so the viewer keeps watching to find out. Aim for 3 or 4 loops in 30 to 50 seconds.
-- Shape: strange situation, who did it, how they did it, what they wanted, how to stop it.
+- How it works: each line answers the last question and raises a new one, so the viewer keeps watching to find out. Aim for 2 or 3 loops in 20 to 30 seconds.
+- Shape: strange situation, how it was done, what they wanted, how to stop it.
 - **Always close the loop.** The last line is the safety step. Never hold back the defense for a comment, a follow or a part 2.
 - **Never pass fiction off as real.** Label a made-up story "illustrative example" on screen and in the caption. Write it as "imagine" or "you", never as something that happened to us or to a real person, because that would be a fake testimonial.
 - **No hype about the method or the scam.** No "impossible to scroll past" style claims, and no question the Reel does not answer truthfully. The tactic itself still needs a primary source.
 - Use the technique only. No footage, audio, script or look from other creators.
-- First one: the cloned voice of a family member (global). "Imagine your mom gets a call from you. You never made it." Then: an AI copy of your voice; taken from a video you posted; it wants money now and says tell no one; hang up and call the number you saved.
+- First one: the cloned voice of a family member (global). "Imagine your mom gets a call from you. You never made it." Then: an AI copy of your voice, made from a video you posted; it wants money now and says tell no one; hang up and call the number you saved.
 - In the weekly numbers, compare average watch time and reach of the 2 open loop Reels with the other 2. Review after 4 weeks: keep, change or drop it.
 
 ## Weekly mix (7 posts)
@@ -80,7 +80,7 @@ A storytelling test for 2 of the 4 weekly Reels. The other 2 use the normal form
 - 1080 x 1350 JPEG slides, dark background, red and white text, `@aiscamalert` in the footer
 - `tools/render.py` is the reference renderer. Edit the `POSTS` list and run it.
 - Images go in a folder per ISO week, for example `2026-w50/`, and are referenced from Buffer by their raw GitHub URL.
-- Reels: vertical 1080 x 1920 MP4, 30 to 50 seconds, H.264, no copyrighted music. Open with a short relatable story, name the tactic, show how it works, give the tell, end with the defense and "Follow @aiscamalert". A new original illustration every 3 to 4 seconds in the house style, bold captions that appear word by word with one key word highlighted, readable with the sound off, and a short headline bar at the top. `tools/reel.py` builds the Reel, a 1080 x 1920 WhatsApp status card and the contact sheet.
+- Reels: vertical 1080 x 1920 MP4, 20 to 30 seconds (shortened 2026-12-28, because viewers were leaving after 5 to 10 seconds), H.264, no copyrighted music. Open with a short relatable story, name the tactic, show how it works, give the tell, end with the defense and "Follow @aiscamalert". A new original illustration every 3 to 4 seconds in the house style, bold captions that appear word by word with one key word highlighted, readable with the sound off, and a short headline bar at the top. `tools/reel.py` builds the Reel, a 1080 x 1920 WhatsApp status card and the contact sheet.
 - Captions: short paragraphs, a `Source:` line, then at most 5 hashtags (Instagram's limit) starting with `#aiscamalert`. Write "Scam alert 3", not "#3", in captions.
 
 
