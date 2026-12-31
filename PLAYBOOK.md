@@ -66,6 +66,19 @@ A storytelling test for 2 of the 4 weekly Reels. The other 2 use the normal form
 - First one: the cloned voice of a family member (global). "Imagine your mom gets a call from you. You never made it." Then: an AI copy of your voice, made from a video you posted; it wants money now and says tell no one; hang up and call the number you saved.
 - In the weekly numbers, compare average watch time and reach of the 2 open loop Reels with the other 2. Review after 4 weeks: keep, change or drop it.
 
+## Viral patterns (2026-12-31)
+
+From a study of the 100 most viewed recent Reels on 10 accounts that already hold our audience. This overrides the Format section below where they differ. Every editorial, legal, global-first and open loop rule above still applies.
+
+- **Hook rule, every Reel.** Line 1 names the viewer by something they use or someone they love, then gives one action: "If you use WhatsApp, check this today", "If your mother answers unknown numbers, send her this". Say the whole situation in one sentence. No country, agency or dollar sign in the hook.
+- **Real dates only.** Put "this week", a date or a deadline in line 1 only when the source gives one. Never invent urgency.
+- **Checklist loop Reel (test: one a week for 4 weeks from 2027-01-04).** 6 to 8 seconds. One headline of at most 10 words stays on screen the whole time, with motion behind it, and one spoken line. The 3 to 5 steps go in the caption, each taken from the source. It replaces one of the two normal format Reels. Why: in the study, Reels of 5 to 7 seconds with the list in the caption were the most viewed Reel on two accounts, and our own viewers watch for 5 to 10 seconds.
+- **Family frame.** At least one Reel a week is about protecting a parent or a child, for example "3 things to check on your parents' phone". The steps come from an official source, such as the safety pages of the phone maker or the app.
+- **Bait and reveal.** For a fake voice, message or video: play our own made-up example first, say what it really was by second 10, then give the defense. The example is ours, never someone else's clip, and "illustrative example" is on screen while it plays.
+- **Caption close.** End the caption body with "Save this and send it to your family", or a close variant, before the Source line. No "comment a word" offers until the owner says yes, and never hold the defense back for one.
+- **Do not copy.** Technique only. No scam baiting, no real victims, no named accounts, and no clips, sounds, scripts or look from other creators. "Wait until you hear" captions were the weakest group in the study: show the payoff in the Reel.
+- **Measure.** In the weekly numbers, mark the checklist loop Reel and compare its reach, watch time, saves and sends with the other Reels. Review it with the open loop test.
+
 ## Weekly mix (7 posts)
 
 - At least 1 Reel leading the week (from week 50, decided 2026-12-05), with carousels as save-worthy follow-ups
